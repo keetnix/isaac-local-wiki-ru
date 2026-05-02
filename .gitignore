@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pycache_check/
+build/
+dist/
+*.spec
+.tmp/

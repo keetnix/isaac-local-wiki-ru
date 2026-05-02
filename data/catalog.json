@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "group": "Предметы",
+      "title": "Артефакты / Брелоки",
+      "slug": "items",
+      "status": "active",
+      "sections": [
+        "artifacts",
+        "trinkets"
+      ],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Артефакты",
+      "icon": "✦"
+    },
+    {
+      "group": "Предметы",
+      "title": "Подбираемые предметы",
+      "slug": "pickups",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Сердца",
+      "icon": "●"
+    },
+    {
+      "group": "Предметы",
+      "title": "Таблица артефактов",
+      "slug": "artifact-table",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Таблица_артефактов",
+      "icon": "▦"
+    },
+    {
+      "group": "Предметы",
+      "title": "Интерактивная таблица",
+      "slug": "interactive-table",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Интерактивная_таблица",
+      "icon": "▣"
+    },
+    {
+      "group": "Предметы",
+      "title": "Взаимодействия",
+      "slug": "synergies",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Взаимодействия_артефактов",
+      "icon": "╱"
+    },
+    {
+      "group": "Персонажи и враги",
+      "title": "Персонажи",
+      "slug": "characters",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Персонажи",
+      "icon": "♟"
+    },
+    {
+      "group": "Персонажи и враги",
+      "title": "Малыши",
+      "slug": "babies",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Малыши",
+      "icon": "•"
+    },
+    {
+      "group": "Персонажи и враги",
+      "title": "Спутники",
+      "slug": "familiars",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Спутники",
+      "icon": "♙"
+    },
+    {
+      "group": "Персонажи и враги",
+      "title": "Боссы и Мини боссы",
+      "slug": "bosses",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Боссы",
+      "icon": "☠"
+    },
+    {
+      "group": "Персонажи и враги",
+      "title": "Монстры",
+      "slug": "monsters",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Монстры",
+      "icon": "◉"
+    },
+    {
+      "group": "Окружение",
+      "title": "Этажи и главы",
+      "slug": "floors",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Главы_и_этажи",
+      "icon": "▤"
+    },
+    {
+      "group": "Окружение",
+      "title": "Комнаты",
+      "slug": "rooms",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Комнаты",
+      "icon": "▥"
+    },
+    {
+      "group": "Окружение",
+      "title": "Объекты",
+      "slug": "objects",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Объекты_и_Лавочники",
+      "icon": "▲"
+    },
+    {
+      "group": "Окружение",
+      "title": "Автоматы",
+      "slug": "machines",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Автоматы",
+      "icon": "▩"
+    },
+    {
+      "group": "Окружение",
+      "title": "Попрошайки",
+      "slug": "beggars",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Попрошайки",
+      "icon": "☻"
+    },
+    {
+      "group": "Окружение",
+      "title": "Лавочники",
+      "slug": "shopkeepers",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Лавочники",
+      "icon": "☹"
+    },
+    {
+      "group": "Окружение",
+      "title": "Отсылки",
+      "slug": "references",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Отсылки",
+      "icon": "⌁"
+    },
+    {
+      "group": "Прогресс",
+      "title": "Достижения",
+      "slug": "achievements",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Достижения",
+      "icon": "◇"
+    },
+    {
+      "group": "Прогресс",
+      "title": "Лист достижений",
+      "slug": "completion-marks",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Лист_достижений_персонажа",
+      "icon": "※"
+    },
+    {
+      "group": "Прогресс",
+      "title": "Испытания",
+      "slug": "challenges",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Испытания",
+      "icon": "▰"
+    },
+    {
+      "group": "Прогресс",
+      "title": "Финальные концовки",
+      "slug": "endings",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Концовки",
+      "icon": "▧"
+    },
+    {
+      "group": "Прогресс",
+      "title": "Навигационная карта",
+      "slug": "navigation-map",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Навигационная_карта",
+      "icon": "▨"
+    },
+    {
+      "group": "Прогресс",
+      "title": "Файлы сохранения",
+      "slug": "save-files",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Прогресс_файла_сохранения",
+      "icon": "◫"
+    },
+    {
+      "group": "Механика",
+      "title": "Превращения",
+      "slug": "transformations",
+      "status": "active",
+      "sections": [
+        "transformations"
+      ],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения",
+      "icon": "☽"
+    },
+    {
+      "group": "Механика",
+      "title": "Характеристики",
+      "slug": "stats",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Характеристики",
+      "icon": "↔"
+    },
+    {
+      "group": "Механика",
+      "title": "Проклятия",
+      "slug": "curses",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Проклятия",
+      "icon": "⌘"
+    },
+    {
+      "group": "Механика",
+      "title": "Сиды",
+      "slug": "seeds",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Сиды",
+      "icon": "▱"
+    },
+    {
+      "group": "Механика",
+      "title": "Эффекты",
+      "slug": "effects",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Эффекты",
+      "icon": "♦"
+    },
+    {
+      "group": "Механика",
+      "title": "Качество / Теги",
+      "slug": "quality-tags",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Качество_артефактов",
+      "icon": "✖"
+    },
+    {
+      "group": "Режимы игры",
+      "title": "Режим алчности",
+      "slug": "greed-mode",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Режим_алчности",
+      "icon": "◎"
+    },
+    {
+      "group": "Режимы игры",
+      "title": "Сложный режим",
+      "slug": "hard-mode",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Сложный_режим",
+      "icon": "◈"
+    },
+    {
+      "group": "Режимы игры",
+      "title": "Кооператив",
+      "slug": "coop",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Кооператив",
+      "icon": "♣"
+    },
+    {
+      "group": "Режимы игры",
+      "title": "Ежедневные испытания",
+      "slug": "daily-runs",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Ежедневные_забеги",
+      "icon": "▣"
+    },
+    {
+      "group": "Режимы игры",
+      "title": "Победный круг",
+      "slug": "victory-lap",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Победный_круг",
+      "icon": "⚑"
+    },
+    {
+      "group": "Режимы игры",
+      "title": "Пере-забег",
+      "slug": "rerun",
+      "status": "locked",
+      "sections": [],
+      "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Пере-забег",
+      "icon": "↺"
+    }
+  ]
+}

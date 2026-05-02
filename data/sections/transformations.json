@@ -1,0 +1,1017 @@
+[
+  {
+    "id": "1",
+    "section": "transformations",
+    "type_label": "Превращение",
+    "name_ru": "Гаппи",
+    "name_en": "Guppy",
+    "summary": "Собрать 3 кошачьих предмета",
+    "condition": "Собрать 3 кошачьих предмета",
+    "effect": "Даёт эффект полёта, а также создаёт синих мух при нанесении урона врагам ( с шансом 66%).",
+    "items": [
+      {
+        "name": "Мёртвый кот",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D1%91%D1%80%D1%82%D0%B2%D1%8B%D0%B9_%D0%BA%D0%BE%D1%82"
+      },
+      {
+        "name": "Комок шерсти Гаппи",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9A%D0%BE%D0%BC%D0%BE%D0%BA_%D1%88%D0%B5%D1%80%D1%81%D1%82%D0%B8_%D0%93%D0%B0%D0%BF%D0%BF%D0%B8"
+      },
+      {
+        "name": "Хвост Гаппи",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A5%D0%B2%D0%BE%D1%81%D1%82_%D0%93%D0%B0%D0%BF%D0%BF%D0%B8"
+      },
+      {
+        "name": "Ошейник Гаппи",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9E%D1%88%D0%B5%D0%B9%D0%BD%D0%B8%D0%BA_%D0%93%D0%B0%D0%BF%D0%BF%D0%B8"
+      },
+      {
+        "name": "Лапка Гаппи",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9B%D0%B0%D0%BF%D0%BA%D0%B0_%D0%93%D0%B0%D0%BF%D0%BF%D0%B8"
+      },
+      {
+        "name": "Голова Гаппи",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0_%D0%93%D0%B0%D0%BF%D0%BF%D0%B8"
+      },
+      {
+        "name": "Глаз Гаппи",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%93%D0%BB%D0%B0%D0%B7_%D0%93%D0%B0%D0%BF%D0%BF%D0%B8"
+      },
+      {
+        "name": "Детский рисунок",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%94%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D0%B8%D1%81%D1%83%D0%BD%D0%BE%D0%BA"
+      }
+    ],
+    "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения#%D0%93%D0%B0%D0%BF%D0%BF%D0%B8_%28Guppy%29",
+    "image_url": "https://static.wikia.nocookie.net/bindingofisaac/images/d/de/Transfrmation_Guppy.png/revision/latest/scale-to-width-down/96?cb=20160116123832&path-prefix=ru",
+    "local_image": "data/images/transformations/1.png"
+  },
+  {
+    "id": "2",
+    "section": "transformations",
+    "type_label": "Превращение",
+    "name_ru": "Вельзевул",
+    "name_en": "Beelzebub",
+    "summary": "Собрать 3 предмета из списка.",
+    "condition": "Собрать 3 предмета из списка.",
+    "effect": "Даёт эффект полёта, а все вражеские мухи будут становиться союзными синими мухами. Бомбомуха, Морилка и их вариации получат статус дружелюбия (Не работает на Светлячках)",
+    "items": [
+      {
+        "name": "Единственный друг ???",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%95%D0%B4%D0%B8%D0%BD%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B4%D1%80%D1%83%D0%B3_%3F%3F%3F"
+      },
+      {
+        "name": "Большая красивая муха",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F_%D0%BA%D1%80%D0%B0%D1%81%D0%B8%D0%B2%D0%B0%D1%8F_%D0%BC%D1%83%D1%85%D0%B0"
+      },
+      {
+        "name": "Нимб из мух",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9D%D0%B8%D0%BC%D0%B1_%D0%B8%D0%B7_%D0%BC%D1%83%D1%85"
+      },
+      {
+        "name": "Разум улья",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A0%D0%B0%D0%B7%D1%83%D0%BC_%D1%83%D0%BB%D1%8C%D1%8F"
+      },
+      {
+        "name": "Лучший приятель",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9B%D1%83%D1%87%D1%88%D0%B8%D0%B9_%D0%BF%D1%80%D0%B8%D1%8F%D1%82%D0%B5%D0%BB%D1%8C"
+      },
+      {
+        "name": "Большой фанат",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9_%D1%84%D0%B0%D0%BD%D0%B0%D1%82"
+      },
+      {
+        "name": "Скатол",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%BA%D0%B0%D1%82%D0%BE%D0%BB"
+      },
+      {
+        "name": "Умная муха",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A3%D0%BC%D0%BD%D0%B0%D1%8F_%D0%BC%D1%83%D1%85%D0%B0"
+      },
+      {
+        "name": "Сдержанное восхищение",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B2%D0%BE%D1%81%D1%85%D0%B8%D1%89%D0%B5%D0%BD%D0%B8%D0%B5"
+      },
+      {
+        "name": "Навеки один",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9D%D0%B0%D0%B2%D0%B5%D0%BA%D0%B8_%D0%BE%D0%B4%D0%B8%D0%BD"
+      },
+      {
+        "name": "Плакса",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D0%BB%D0%B0%D0%BA%D1%81%D0%B0_(%D0%B0%D1%80%D1%82%D0%B5%D1%84%D0%B0%D0%BA%D1%82)"
+      },
+      {
+        "name": "Заражение",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%97%D0%B0%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5"
+      },
+      {
+        "name": "Френдзона",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A4%D1%80%D0%B5%D0%BD%D0%B4%D0%B7%D0%BE%D0%BD%D0%B0"
+      },
+      {
+        "name": "Папа-мух",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D0%B0%D0%BF%D0%B0-%D0%BC%D1%83%D1%85"
+      },
+      {
+        "name": "Одержимый фанат",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9E%D0%B4%D0%B5%D1%80%D0%B6%D0%B8%D0%BC%D1%8B%D0%B9_%D1%84%D0%B0%D0%BD%D0%B0%D1%82"
+      },
+      {
+        "name": "Потерянная муха",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D0%BE%D1%82%D0%B5%D1%80%D1%8F%D0%BD%D0%BD%D0%B0%D1%8F_%D0%BC%D1%83%D1%85%D0%B0"
+      },
+      {
+        "name": "Банка с мухами",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%91%D0%B0%D0%BD%D0%BA%D0%B0_%D1%81_%D0%BC%D1%83%D1%85%D0%B0%D0%BC%D0%B8"
+      },
+      {
+        "name": "Сердитая муха",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%B5%D1%80%D0%B4%D0%B8%D1%82%D0%B0%D1%8F_%D0%BC%D1%83%D1%85%D0%B0"
+      },
+      {
+        "name": "ЭЙ, СЛУШАЙ!",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%AD%D0%99,_%D0%A1%D0%9B%D0%A3%D0%A8%D0%90%D0%99!"
+      },
+      {
+        "name": "Паразитоид",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%B7%D0%B8%D1%82%D0%BE%D0%B8%D0%B4"
+      },
+      {
+        "name": "Сливовая флейта",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%BB%D0%B8%D0%B2%D0%BE%D0%B2%D0%B0%D1%8F_%D1%84%D0%BB%D0%B5%D0%B9%D1%82%D0%B0"
+      },
+      {
+        "name": "Муха-бот",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D1%83%D1%85%D0%B0-%D0%B1%D0%BE%D1%82"
+      },
+      {
+        "name": "Фруктик",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A4%D1%80%D1%83%D0%BA%D1%82%D0%B8%D0%BA"
+      },
+      {
+        "name": "Пси-муха",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D1%81%D0%B8-%D0%BC%D1%83%D1%85%D0%B0"
+      },
+      {
+        "name": "Рой",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A0%D0%BE%D0%B9_(%D0%B0%D1%80%D1%82%D0%B5%D1%84%D0%B0%D0%BA%D1%82)"
+      },
+      {
+        "name": "Архив отсылок",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9E%D1%82%D1%81%D1%8B%D0%BB%D0%BA%D0%B8"
+      }
+    ],
+    "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения#%D0%92%D0%B5%D0%BB%D1%8C%D0%B7%D0%B5%D0%B2%D1%83%D0%BB_%28Beelzebub%29",
+    "image_url": "https://static.wikia.nocookie.net/bindingofisaac/images/f/fa/Transformation_Beelzebub.png/revision/latest/scale-to-width-down/84?cb=20160116124058&path-prefix=ru",
+    "local_image": "data/images/transformations/2.png"
+  },
+  {
+    "id": "3",
+    "section": "transformations",
+    "type_label": "Превращение",
+    "name_ru": "Да Мама?!",
+    "name_en": "Yes Mother?!",
+    "summary": "Собрать 3 маминых предмета.",
+    "condition": "Собрать 3 маминых предмета.",
+    "effect": "Даёт постоянный нож, который нельзя кидать. Всегда находится сзади персонажа.",
+    "items": [
+      {
+        "name": "Мамин парик",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD_%D0%BF%D0%B0%D1%80%D0%B8%D0%BA"
+      },
+      {
+        "name": "Мамин жемчуг",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD_%D0%B6%D0%B5%D0%BC%D1%87%D1%83%D0%B3"
+      },
+      {
+        "name": "Мамин лифчик",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD_%D0%BB%D0%B8%D1%84%D1%87%D0%B8%D0%BA"
+      },
+      {
+        "name": "Мамино бельё",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD%D0%BE_%D0%B1%D0%B5%D0%BB%D1%8C%D1%91"
+      },
+      {
+        "name": "Мамина прокладка",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD%D0%B0_%D0%BF%D1%80%D0%BE%D0%BA%D0%BB%D0%B0%D0%B4%D0%BA%D0%B0"
+      },
+      {
+        "name": "Мамины туфли",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD%D1%8B_%D1%82%D1%83%D1%84%D0%BB%D0%B8"
+      },
+      {
+        "name": "Мамин нож",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD_%D0%BD%D0%BE%D0%B6"
+      },
+      {
+        "name": "Мамина помада",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD%D0%B0_%D0%BF%D0%BE%D0%BC%D0%B0%D0%B4%D0%B0"
+      },
+      {
+        "name": "Мамина сумка",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD%D0%B0_%D1%81%D1%83%D0%BC%D0%BA%D0%B0"
+      },
+      {
+        "name": "Мамины духи",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD%D1%8B_%D0%B4%D1%83%D1%85%D0%B8"
+      },
+      {
+        "name": "Мамин ключ",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD_%D0%BA%D0%BB%D1%8E%D1%87"
+      },
+      {
+        "name": "Мамин кошелёк",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD_%D0%BA%D0%BE%D1%88%D0%B5%D0%BB%D1%91%D0%BA"
+      },
+      {
+        "name": "Мамин пузырек",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD_%D0%BF%D1%83%D0%B7%D1%8B%D1%80%D0%B5%D0%BA"
+      },
+      {
+        "name": "Мамины тени",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD%D1%8B_%D1%82%D0%B5%D0%BD%D0%B8"
+      },
+      {
+        "name": "Мамин глаз",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD_%D0%B3%D0%BB%D0%B0%D0%B7"
+      },
+      {
+        "name": "Мамины линзы",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD%D1%8B_%D0%BB%D0%B8%D0%BD%D0%B7%D1%8B"
+      },
+      {
+        "name": "Мамина лопата",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD%D0%B0_%D0%BB%D0%BE%D0%BF%D0%B0%D1%82%D0%B0"
+      },
+      {
+        "name": "Мамина бритва",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD%D0%B0_%D0%B1%D1%80%D0%B8%D1%82%D0%B2%D0%B0"
+      },
+      {
+        "name": "Мамина коробка",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD%D0%B0_%D0%BA%D0%BE%D1%80%D0%BE%D0%B1%D0%BA%D0%B0"
+      },
+      {
+        "name": "Мамин браслет",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD_%D0%B1%D1%80%D0%B0%D1%81%D0%BB%D0%B5%D1%82"
+      },
+      {
+        "name": "Мамино кольцо",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BC%D0%B8%D0%BD%D0%BE_%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%BE"
+      }
+    ],
+    "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения#%D0%94%D0%B0_%D0%9C%D0%B0%D0%BC%D0%B0%3F%21_%28Yes_Mother%3F%21%29",
+    "image_url": "https://static.wikia.nocookie.net/bindingofisaac/images/d/d6/Transformation_Mom.png/revision/latest/scale-to-width-down/84?cb=20160116124502&path-prefix=ru",
+    "local_image": "data/images/transformations/3.png"
+  },
+  {
+    "id": "4",
+    "section": "transformations",
+    "type_label": "Превращение",
+    "name_ru": "Супер бездельник",
+    "name_en": "Super bum",
+    "summary": "Собрать 3-ёх бездельников из списка.",
+    "condition": "Собрать 3-ёх бездельников из списка.",
+    "effect": "Даёт спутника-бездельника, который автоматически подбирает все предметы в комнате и даёт бонус к награде за прохождение комнаты. После получения превращения проигрывается соответствующая анимация ►",
+    "items": [
+      {
+        "name": "Друг бездельник",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%94%D1%80%D1%83%D0%B3_%D0%B1%D0%B5%D0%B7%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA"
+      },
+      {
+        "name": "Тёмный бездельник",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A2%D1%91%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B1%D0%B5%D0%B7%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA"
+      },
+      {
+        "name": "Ключник-бездельник",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9A%D0%BB%D1%8E%D1%87%D0%BD%D0%B8%D0%BA-%D0%B1%D0%B5%D0%B7%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA"
+      }
+    ],
+    "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения#%D0%A1%D1%83%D0%BF%D0%B5%D1%80_%D0%B1%D0%B5%D0%B7%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA_%28Super_bum%29",
+    "image_url": "https://static.wikia.nocookie.net/bindingofisaac/images/7/77/Transformation_Super_Bum.png/revision/latest/scale-to-width-down/69?cb=20160116124609&path-prefix=ru",
+    "local_image": "data/images/transformations/4.png"
+  },
+  {
+    "id": "5",
+    "section": "transformations",
+    "type_label": "Превращение",
+    "name_ru": "Боб",
+    "name_en": "Bob",
+    "summary": "Собрать 3 предмета Боба.",
+    "condition": "Собрать 3 предмета Боба.",
+    "effect": "Персонаж оставляет за собой зелёный след, наносящий урон врагам и получает иммунитет от яда.",
+    "items": [
+      {
+        "name": "Гнилая голова Боба",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%93%D0%BD%D0%B8%D0%BB%D0%B0%D1%8F_%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0_%D0%91%D0%BE%D0%B1%D0%B0"
+      },
+      {
+        "name": "Мозг Боба",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%BE%D0%B7%D0%B3_%D0%91%D0%BE%D0%B1%D0%B0"
+      },
+      {
+        "name": "Проклятье Боба",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D1%80%D0%BE%D0%BA%D0%BB%D1%8F%D1%82%D1%8C%D0%B5_%D0%91%D0%BE%D0%B1%D0%B0"
+      },
+      {
+        "name": "Рвотный корень",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A0%D0%B2%D0%BE%D1%82%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D1%80%D0%B5%D0%BD%D1%8C"
+      },
+      {
+        "name": "Repentance +Repentance +",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Repentance_%2B"
+      },
+      {
+        "name": "Мочевой пузырь Боба",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%BE%D1%87%D0%B5%D0%B2%D0%BE%D0%B9_%D0%BF%D1%83%D0%B7%D1%8B%D1%80%D1%8C_%D0%91%D0%BE%D0%B1%D0%B0"
+      }
+    ],
+    "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения#%D0%91%D0%BE%D0%B1_%28Bob%29",
+    "image_url": "https://static.wikia.nocookie.net/bindingofisaac/images/e/ee/Transformation_Bob.png/revision/latest/scale-to-width-down/73?cb=20160116124746&path-prefix=ru",
+    "local_image": "data/images/transformations/5.png"
+  },
+  {
+    "id": "6",
+    "section": "transformations",
+    "type_label": "Превращение",
+    "name_ru": "Грибник",
+    "name_en": "Fun Guy",
+    "summary": "Собрать 3 грибных артефакта.",
+    "condition": "Собрать 3 грибных артефакта.",
+    "effect": "Даёт полный красный контейнер здоровья.",
+    "items": [
+      {
+        "name": "Волшебный гриб",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%92%D0%BE%D0%BB%D1%88%D0%B5%D0%B1%D0%BD%D1%8B%D0%B9_%D0%B3%D1%80%D0%B8%D0%B1"
+      },
+      {
+        "name": "Мини гриб",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B8%D0%BD%D0%B8_%D0%B3%D1%80%D0%B8%D0%B1"
+      },
+      {
+        "name": "Странный гриб (большой)",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B3%D1%80%D0%B8%D0%B1_(%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9)"
+      },
+      {
+        "name": "Странный гриб (тонкий)",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B3%D1%80%D0%B8%D0%B1_(%D1%82%D0%BE%D0%BD%D0%BA%D0%B8%D0%B9)"
+      },
+      {
+        "name": "1up!",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/1up!"
+      },
+      {
+        "name": "Голубая шляпка",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%93%D0%BE%D0%BB%D1%83%D0%B1%D0%B0%D1%8F_%D1%88%D0%BB%D1%8F%D0%BF%D0%BA%D0%B0"
+      },
+      {
+        "name": "Божья плоть",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%91%D0%BE%D0%B6%D1%8C%D1%8F_%D0%BF%D0%BB%D0%BE%D1%82%D1%8C"
+      },
+      {
+        "name": "Мегагриб",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B5%D0%B3%D0%B0%D0%B3%D1%80%D0%B8%D0%B1"
+      },
+      {
+        "name": "Волнистая шляпка",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%92%D0%BE%D0%BB%D0%BD%D0%B8%D1%81%D1%82%D0%B0%D1%8F_%D1%88%D0%BB%D1%8F%D0%BF%D0%BA%D0%B0"
+      },
+      {
+        "name": "Мукормикоз",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D1%83%D0%BA%D0%BE%D1%80%D0%BC%D0%B8%D0%BA%D0%BE%D0%B7"
+      }
+    ],
+    "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения#%D0%93%D1%80%D0%B8%D0%B1%D0%BD%D0%B8%D0%BA_%28Fun_Guy%29",
+    "image_url": "https://static.wikia.nocookie.net/bindingofisaac/images/f/fb/Transformation_Mushroom.png/revision/latest/scale-to-width-down/83?cb=20160116124944&path-prefix=ru",
+    "local_image": "data/images/transformations/6.png"
+  },
+  {
+    "id": "7",
+    "section": "transformations",
+    "type_label": "Превращение",
+    "name_ru": "Левиафан",
+    "name_en": "Leviathan",
+    "summary": "Собрать 3 дьявольских предмета.",
+    "condition": "Собрать 3 дьявольских предмета.",
+    "effect": "Даёт эффект полета и 2 черных сердца.",
+    "items": [
+      {
+        "name": "Сера",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%B5%D1%80%D0%B0"
+      },
+      {
+        "name": "Метка",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B5%D1%82%D0%BA%D0%B0"
+      },
+      {
+        "name": "Договор",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%94%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80"
+      },
+      {
+        "name": "Пентаграмма",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D0%B5%D0%BD%D1%82%D0%B0%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0"
+      },
+      {
+        "name": "Гвоздь",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%93%D0%B2%D0%BE%D0%B7%D0%B4%D1%8C"
+      },
+      {
+        "name": "Дух ночи",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%94%D1%83%D1%85_%D0%BD%D0%BE%D1%87%D0%B8"
+      },
+      {
+        "name": "Абаддон",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%90%D0%B1%D0%B0%D0%B4%D0%B4%D0%BE%D0%BD"
+      },
+      {
+        "name": "Пасть бездны",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D0%B0%D1%81%D1%82%D1%8C_%D0%B1%D0%B5%D0%B7%D0%B4%D0%BD%D1%8B"
+      },
+      {
+        "name": "Оккультный глаз",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9E%D0%BA%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D0%BD%D1%8B%D0%B9_%D0%B3%D0%BB%D0%B0%D0%B7"
+      },
+      {
+        "name": "Повелитель ямы",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D0%BE%D0%B2%D0%B5%D0%BB%D0%B8%D1%82%D0%B5%D0%BB%D1%8C_%D1%8F%D0%BC%D1%8B"
+      },
+      {
+        "name": "Сульфур",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D1%83%D0%BB%D1%8C%D1%84%D1%83%D1%80"
+      }
+    ],
+    "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения#%D0%9B%D0%B5%D0%B2%D0%B8%D0%B0%D1%84%D0%B0%D0%BD_%28Leviathan%29",
+    "image_url": "https://static.wikia.nocookie.net/bindingofisaac/images/e/e3/Transformation_Evil_Angel.png/revision/latest/scale-to-width-down/86?cb=20160116125108&path-prefix=ru",
+    "local_image": "data/images/transformations/7.png"
+  },
+  {
+    "id": "8",
+    "section": "transformations",
+    "type_label": "Превращение",
+    "name_ru": "Сросшийся, Соединённый",
+    "name_en": "Conjoined",
+    "summary": "Собрать 3-ёх спутников из списка.",
+    "condition": "Собрать 3-ёх спутников из списка.",
+    "effect": "Вырастают опухоли в виде 2-ух лиц, которые стреляют по диагонали, уменьшается скорострельность и урон на 0,3.",
+    "items": [
+      {
+        "name": "Брат Бобби",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%91%D1%80%D0%B0%D1%82_%D0%91%D0%BE%D0%B1%D0%B1%D0%B8"
+      },
+      {
+        "name": "Сестра Мэгги",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%B5%D1%81%D1%82%D1%80%D0%B0_%D0%9C%D1%8D%D0%B3%D0%B3%D0%B8"
+      },
+      {
+        "name": "Гнилой малыш",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%93%D0%BD%D0%B8%D0%BB%D0%BE%D0%B9_%D0%BC%D0%B0%D0%BB%D1%8B%D1%88"
+      },
+      {
+        "name": "Малыш Монго",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BB%D1%8B%D1%88_%D0%9C%D0%BE%D0%BD%D0%B3%D0%BE"
+      },
+      {
+        "name": "Безголовый малыш",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%91%D0%B5%D0%B7%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BC%D0%B0%D0%BB%D1%8B%D1%88"
+      },
+      {
+        "name": "Малыш Арлекин",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BB%D1%8B%D1%88_%D0%90%D1%80%D0%BB%D0%B5%D0%BA%D0%B8%D0%BD"
+      },
+      {
+        "name": "Маленький Стивен",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BB%D0%B5%D0%BD%D1%8C%D0%BA%D0%B8%D0%B9_%D0%A1%D1%82%D0%B8%D0%B2%D0%B5%D0%BD"
+      },
+      {
+        "name": "Авель",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%90%D0%B2%D0%B5%D0%BB%D1%8C"
+      },
+      {
+        "name": "Инкуб",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%98%D0%BD%D0%BA%D1%83%D0%B1"
+      },
+      {
+        "name": "Робо-малыш",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A0%D0%BE%D0%B1%D0%BE-%D0%BC%D0%B0%D0%BB%D1%8B%D1%88"
+      },
+      {
+        "name": "Друг в коробке",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%94%D1%80%D1%83%D0%B3_%D0%B2_%D0%BA%D0%BE%D1%80%D0%BE%D0%B1%D0%BA%D0%B5"
+      },
+      {
+        "name": "Маленькая Сера",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BB%D0%B5%D0%BD%D1%8C%D0%BA%D0%B0%D1%8F_%D0%A1%D0%B5%D1%80%D0%B0"
+      },
+      {
+        "name": "Демон малыш",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%94%D0%B5%D0%BC%D0%BE%D0%BD_%D0%BC%D0%B0%D0%BB%D1%8B%D1%88"
+      },
+      {
+        "name": "Высушенный малыш",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%92%D1%8B%D1%81%D1%83%D1%88%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D0%BB%D1%8B%D1%88"
+      },
+      {
+        "name": "Малыш призрак",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BB%D1%8B%D1%88_%D0%BF%D1%80%D0%B8%D0%B7%D1%80%D0%B0%D0%BA"
+      },
+      {
+        "name": "Ангел-хранитель",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%90%D0%BD%D0%B3%D0%B5%D0%BB-%D1%85%D1%80%D0%B0%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C"
+      },
+      {
+        "name": "Радужный малыш",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A0%D0%B0%D0%B4%D1%83%D0%B6%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D0%BB%D1%8B%D1%88"
+      },
+      {
+        "name": "Робо-малыш 2.0",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A0%D0%BE%D0%B1%D0%BE-%D0%BC%D0%B0%D0%BB%D1%8B%D1%88_2.0"
+      },
+      {
+        "name": "Пукающий малыш",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D1%83%D0%BA%D0%B0%D1%8E%D1%89%D0%B8%D0%B9_%D0%BC%D0%B0%D0%BB%D1%8B%D1%88"
+      },
+      {
+        "name": "Дар судьбы",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%94%D0%B0%D1%80_%D1%81%D1%83%D0%B4%D1%8C%D0%B1%D1%8B"
+      },
+      {
+        "name": "Многомерный малыш",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%BC%D0%B5%D1%80%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D0%BB%D1%8B%D1%88"
+      },
+      {
+        "name": "Серафим",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%B5%D1%80%D0%B0%D1%84%D0%B8%D0%BC"
+      },
+      {
+        "name": "Присягнувший защитник",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D1%80%D0%B8%D1%81%D1%8F%D0%B3%D0%BD%D1%83%D0%B2%D1%88%D0%B8%D0%B9_%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%BD%D0%B8%D0%BA"
+      },
+      {
+        "name": "Кислотный малыш",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D1%82%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D0%BB%D1%8B%D1%88"
+      },
+      {
+        "name": "Малыш король",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BB%D1%8B%D1%88_%D0%BA%D0%BE%D1%80%D0%BE%D0%BB%D1%8C"
+      },
+      {
+        "name": "Малыш нарыв",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BB%D1%8B%D1%88_%D0%BD%D0%B0%D1%80%D1%8B%D0%B2"
+      },
+      {
+        "name": "Малыш в кубе",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BB%D1%8B%D1%88_%D0%B2_%D0%BA%D1%83%D0%B1%D0%B5"
+      },
+      {
+        "name": "Замораживающий малыш",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%97%D0%B0%D0%BC%D0%BE%D1%80%D0%B0%D0%B6%D0%B8%D0%B2%D0%B0%D1%8E%D1%89%D0%B8%D0%B9_%D0%BC%D0%B0%D0%BB%D1%8B%D1%88"
+      },
+      {
+        "name": "Маленький Абаддон",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BB%D0%B5%D0%BD%D1%8C%D0%BA%D0%B8%D0%B9_%D0%90%D0%B1%D0%B0%D0%B4%D0%B4%D0%BE%D0%BD"
+      },
+      {
+        "name": "Пятерня",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D1%8F%D1%82%D0%B5%D1%80%D0%BD%D1%8F"
+      },
+      {
+        "name": "Нечестивая парочка",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9D%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D1%8F_%D0%BF%D0%B0%D1%80%D0%BE%D1%87%D0%BA%D0%B0"
+      },
+      {
+        "name": "Малыш Локи",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BB%D1%8B%D1%88_%D0%9B%D0%BE%D0%BA%D0%B8"
+      },
+      {
+        "name": "Контент, добавленный в обновлении Repentance +",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Repentance_%2B"
+      },
+      {
+        "name": "Малютка Сумасшествие",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B0%D0%BB%D1%8E%D1%82%D0%BA%D0%B0_%D0%A1%D1%83%D0%BC%D0%B0%D1%81%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D0%B5"
+      }
+    ],
+    "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения#%D0%A1%D1%80%D0%BE%D1%81%D1%88%D0%B8%D0%B9%D1%81%D1%8F%2C_%D0%A1%D0%BE%D0%B5%D0%B4%D0%B8%D0%BD%D1%91%D0%BD%D0%BD%D1%8B%D0%B9_%28Conjoined%29",
+    "image_url": "https://static.wikia.nocookie.net/bindingofisaac/images/1/19/Transformation_Baby.png/revision/latest/scale-to-width-down/87?cb=20160116125219&path-prefix=ru",
+    "local_image": "data/images/transformations/8.png"
+  },
+  {
+    "id": "9",
+    "section": "transformations",
+    "type_label": "Превращение",
+    "name_ru": "Передозировка!",
+    "name_en": "Spun!",
+    "summary": "Собрать 3 шприца.",
+    "condition": "Собрать 3 шприца.",
+    "effect": "Даёт случайную пилюлю, увеличение урона на 2 и скорости передвижения на 0.05.",
+    "items": [
+      {
+        "name": "Вирус",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%92%D0%B8%D1%80%D1%83%D1%81"
+      },
+      {
+        "name": "Экспериментальное лечение",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%AD%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D0%BB%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D0%B5"
+      },
+      {
+        "name": "Стероидная ярость",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%BE%D0%B8%D0%B4%D0%BD%D0%B0%D1%8F_%D1%8F%D1%80%D0%BE%D1%81%D1%82%D1%8C"
+      },
+      {
+        "name": "Спидбол",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%BF%D0%B8%D0%B4%D0%B1%D0%BE%D0%BB"
+      },
+      {
+        "name": "Синтол",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%BE%D0%BB"
+      },
+      {
+        "name": "Гормоны роста",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%93%D0%BE%D1%80%D0%BC%D0%BE%D0%BD%D1%8B_%D1%80%D0%BE%D1%81%D1%82%D0%B0"
+      },
+      {
+        "name": "Адреналин",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%90%D0%B4%D1%80%D0%B5%D0%BD%D0%B0%D0%BB%D0%B8%D0%BD"
+      },
+      {
+        "name": "Эвтаназия",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%AD%D0%B2%D1%82%D0%B0%D0%BD%D0%B0%D0%B7%D0%B8%D1%8F"
+      }
+    ],
+    "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения#%D0%9F%D0%B5%D1%80%D0%B5%D0%B4%D0%BE%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%21_%28Spun%21%29",
+    "image_url": "https://static.wikia.nocookie.net/bindingofisaac/images/2/28/Transformation_Drugs.png/revision/latest/scale-to-width-down/66?cb=20160116125338&path-prefix=ru",
+    "local_image": "data/images/transformations/9.png"
+  },
+  {
+    "id": "10",
+    "section": "transformations",
+    "type_label": "Превращение",
+    "name_ru": "Серафим",
+    "name_en": "Seraphim",
+    "summary": "Собрать 3 святых предмета.",
+    "condition": "Собрать 3 святых предмета.",
+    "effect": "Даёт эффект полёта и 3 синих сердца.",
+    "items": [
+      {
+        "name": "Библия",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D1%8F"
+      },
+      {
+        "name": "Нимб",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9D%D0%B8%D0%BC%D0%B1"
+      },
+      {
+        "name": "Чётки",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A7%D1%91%D1%82%D0%BA%D0%B8"
+      },
+      {
+        "name": "Мёртвая голубка",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D1%91%D1%80%D1%82%D0%B2%D0%B0%D1%8F_%D0%B3%D0%BE%D0%BB%D1%83%D0%B1%D0%BA%D0%B0"
+      },
+      {
+        "name": "Присягнувший защитник",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D1%80%D0%B8%D1%81%D1%8F%D0%B3%D0%BD%D1%83%D0%B2%D1%88%D0%B8%D0%B9_%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%BD%D0%B8%D0%BA"
+      },
+      {
+        "name": "Святая мантия",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%B2%D1%8F%D1%82%D0%B0%D1%8F_%D0%BC%D0%B0%D0%BD%D1%82%D0%B8%D1%8F"
+      },
+      {
+        "name": "Митра",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B8%D1%82%D1%80%D0%B0"
+      },
+      {
+        "name": "Ангел-хранитель",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%90%D0%BD%D0%B3%D0%B5%D0%BB-%D1%85%D1%80%D0%B0%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C"
+      },
+      {
+        "name": "Святой Грааль",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B9_%D0%93%D1%80%D0%B0%D0%B0%D0%BB%D1%8C"
+      },
+      {
+        "name": "Божественность",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%91%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C"
+      },
+      {
+        "name": "Священное сердце",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%B2%D1%8F%D1%89%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B5"
+      },
+      {
+        "name": "Божественный свет",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%91%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%B2%D0%B5%D1%82"
+      },
+      {
+        "name": "Кельтский крест",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9A%D0%B5%D0%BB%D1%8C%D1%82%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D1%81%D1%82"
+      },
+      {
+        "name": "Держава",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%94%D0%B5%D1%80%D0%B6%D0%B0%D0%B2%D0%B0"
+      },
+      {
+        "name": "Непорочное сердце",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9D%D0%B5%D0%BF%D0%BE%D1%80%D0%BE%D1%87%D0%BD%D0%BE%D0%B5_%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B5"
+      },
+      {
+        "name": "Божественное вмешательство",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%91%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B2%D0%BC%D0%B5%D1%88%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%BE"
+      },
+      {
+        "name": "Скапулярий",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%BA%D0%B0%D0%BF%D1%83%D0%BB%D1%8F%D1%80%D0%B8%D0%B9"
+      },
+      {
+        "name": "Спасение",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%BF%D0%B0%D1%81%D0%B5%D0%BD%D0%B8%D0%B5"
+      },
+      {
+        "name": "Откровение",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9E%D1%82%D0%BA%D1%80%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B5"
+      },
+      {
+        "name": "Repentance +Repentance +",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Repentance_%2B"
+      },
+      {
+        "name": "Архив отсылок",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9E%D1%82%D1%81%D1%8B%D0%BB%D0%BA%D0%B8"
+      }
+    ],
+    "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения#%D0%A1%D0%B5%D1%80%D0%B0%D1%84%D0%B8%D0%BC_%28Seraphim%29",
+    "image_url": "https://static.wikia.nocookie.net/bindingofisaac/images/6/6d/Transformation_Angel.png/revision/latest/scale-to-width-down/87?cb=20160116125430&path-prefix=ru",
+    "local_image": "data/images/transformations/10.png"
+  },
+  {
+    "id": "11",
+    "section": "transformations",
+    "type_label": "Превращение",
+    "name_ru": "Вот Дерьмо!",
+    "name_en": "Oh Crap!",
+    "summary": "Собрать 3 предмета из списка.",
+    "condition": "Собрать 3 предмета из списка.",
+    "effect": "Получает эффект лечения 1/2 красного сердца после разрушения кучек кала. Бесполезно для персонажей без красных сердец.",
+    "items": [
+      {
+        "name": "Слив",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%BB%D0%B8%D0%B2"
+      },
+      {
+        "name": "Какашка",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9A%D0%B0%D0%BA%D0%B0%D1%88%D0%BA%D0%B0"
+      },
+      {
+        "name": "Кишечная палочка",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9A%D0%B8%D1%88%D0%B5%D1%87%D0%BD%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BB%D0%BE%D1%87%D0%BA%D0%B0"
+      },
+      {
+        "name": "Скатол",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%BA%D0%B0%D1%82%D0%BE%D0%BB"
+      },
+      {
+        "name": "Номер 2",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9D%D0%BE%D0%BC%D0%B5%D1%80_2"
+      },
+      {
+        "name": "Бомбы из задницы",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%91%D0%BE%D0%BC%D0%B1%D1%8B_%D0%B8%D0%B7_%D0%B7%D0%B0%D0%B4%D0%BD%D0%B8%D1%86%D1%8B"
+      },
+      {
+        "name": "Священная земля",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%B2%D1%8F%D1%89%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B7%D0%B5%D0%BC%D0%BB%D1%8F"
+      },
+      {
+        "name": "Грязные мысли",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%93%D1%80%D1%8F%D0%B7%D0%BD%D1%8B%D0%B5_%D0%BC%D1%8B%D1%81%D0%BB%D0%B8"
+      },
+      {
+        "name": "Месть Монтесумы",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9C%D0%B5%D1%81%D1%82%D1%8C_%D0%9C%D0%BE%D0%BD%D1%82%D0%B5%D1%81%D1%83%D0%BC%D1%8B"
+      },
+      {
+        "name": "Коричневый кусок",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9A%D0%BE%D1%80%D0%B8%D1%87%D0%BD%D0%B5%D0%B2%D1%8B%D0%B9_%D0%BA%D1%83%D1%81%D0%BE%D0%BA"
+      }
+    ],
+    "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения#%D0%92%D0%BE%D1%82_%D0%94%D0%B5%D1%80%D1%8C%D0%BC%D0%BE%21_%28Oh_Crap%21%29",
+    "image_url": "https://static.wikia.nocookie.net/bindingofisaac/images/9/93/Transformation_Poop.png/revision/latest/scale-to-width-down/80?cb=20160116125541&path-prefix=ru",
+    "local_image": "data/images/transformations/11.png"
+  },
+  {
+    "id": "12",
+    "section": "transformations",
+    "type_label": "Превращение",
+    "name_ru": "Книжный червь",
+    "name_en": "Book Worm",
+    "summary": "Собрать 3 предмета из списка.",
+    "condition": "Собрать 3 предмета из списка.",
+    "effect": "Персонаж получает монокль, позволяющий иногда стрелять 2 слезами одновременно, аналогично артефакту 20/20. Бесполезно для персонажей с повязкой на глазах (Лилит )",
+    "items": [
+      {
+        "name": "Книга Откровений",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9A%D0%BD%D0%B8%D0%B3%D0%B0_%D0%9E%D1%82%D0%BA%D1%80%D0%BE%D0%B2%D0%B5%D0%BD%D0%B8%D0%B9"
+      },
+      {
+        "name": "Книга Теней",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9A%D0%BD%D0%B8%D0%B3%D0%B0_%D0%A2%D0%B5%D0%BD%D0%B5%D0%B9"
+      },
+      {
+        "name": "Поваренная книга анархиста",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D0%BE%D0%B2%D0%B0%D1%80%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0_%D0%B0%D0%BD%D0%B0%D1%80%D1%85%D0%B8%D1%81%D1%82%D0%B0"
+      },
+      {
+        "name": "Книга Белиала",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9A%D0%BD%D0%B8%D0%B3%D0%B0_%D0%91%D0%B5%D0%BB%D0%B8%D0%B0%D0%BB%D0%B0"
+      },
+      {
+        "name": "Библия",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D1%8F"
+      },
+      {
+        "name": "Книга Греха",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9A%D0%BD%D0%B8%D0%B3%D0%B0_%D0%93%D1%80%D0%B5%D1%85%D0%B0"
+      },
+      {
+        "name": "Руководство по прыжкам",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE_%D0%BF%D0%BE_%D0%BF%D1%80%D1%8B%D0%B6%D0%BA%D0%B0%D0%BC"
+      },
+      {
+        "name": "Телепатия для чайников",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A2%D0%B5%D0%BB%D0%B5%D0%BF%D0%B0%D1%82%D0%B8%D1%8F_%D0%B4%D0%BB%D1%8F_%D1%87%D0%B0%D0%B9%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2"
+      },
+      {
+        "name": "Книга тайн",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9A%D0%BD%D0%B8%D0%B3%D0%B0_%D1%82%D0%B0%D0%B9%D0%BD"
+      },
+      {
+        "name": "Некрономикон",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9D%D0%B5%D0%BA%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D0%BE%D0%BD"
+      },
+      {
+        "name": "Справочник монстров",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D1%87%D0%BD%D0%B8%D0%BA_%D0%BC%D0%BE%D0%BD%D1%81%D1%82%D1%80%D0%BE%D0%B2"
+      },
+      {
+        "name": "Сатанинская Библия",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%B0%D1%82%D0%B0%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D1%8F"
+      },
+      {
+        "name": "Книга мёртвых",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9A%D0%BD%D0%B8%D0%B3%D0%B0_%D0%BC%D1%91%D1%80%D1%82%D0%B2%D1%8B%D1%85"
+      },
+      {
+        "name": "Книга добродетелей",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9A%D0%BD%D0%B8%D0%B3%D0%B0_%D0%B4%D0%BE%D0%B1%D1%80%D0%BE%D0%B4%D0%B5%D1%82%D0%B5%D0%BB%D0%B5%D0%B9"
+      },
+      {
+        "name": "Лемегетон",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9B%D0%B5%D0%BC%D0%B5%D0%B3%D0%B5%D1%82%D0%BE%D0%BD"
+      }
+    ],
+    "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения#%D0%9A%D0%BD%D0%B8%D0%B6%D0%BD%D1%8B%D0%B9_%D1%87%D0%B5%D1%80%D0%B2%D1%8C_%28Book_Worm%29",
+    "image_url": "https://static.wikia.nocookie.net/bindingofisaac/images/e/e7/Transformation_bookworm.png/revision/latest/scale-to-width-down/80?cb=20180224080900&path-prefix=ru",
+    "local_image": "data/images/transformations/12.png"
+  },
+  {
+    "id": "13",
+    "section": "transformations",
+    "type_label": "Превращение",
+    "name_ru": "Малыш паук",
+    "name_en": "Spider Baby",
+    "summary": "Собрать 3 предмета из списка.",
+    "condition": "Собрать 3 предмета из списка.",
+    "effect": "Персонаж получает спутника, который накладывает случайные эффекты на прикоснувшихся к нему врагов.",
+    "items": [
+      {
+        "name": "Укус паука",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A3%D0%BA%D1%83%D1%81_%D0%BF%D0%B0%D1%83%D0%BA%D0%B0"
+      },
+      {
+        "name": "Паук-мутант",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D0%B0%D1%83%D0%BA-%D0%BC%D1%83%D1%82%D0%B0%D0%BD%D1%82"
+      },
+      {
+        "name": "Паучья задница",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D0%B0%D1%83%D1%87%D1%8C%D1%8F_%D0%B7%D0%B0%D0%B4%D0%BD%D0%B8%D1%86%D0%B0"
+      },
+      {
+        "name": "Коробка с пауками",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9A%D0%BE%D1%80%D0%BE%D0%B1%D0%BA%D0%B0_%D1%81_%D0%BF%D0%B0%D1%83%D0%BA%D0%B0%D0%BC%D0%B8"
+      },
+      {
+        "name": "Паучий мод",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D0%B0%D1%83%D1%87%D0%B8%D0%B9_%D0%BC%D0%BE%D0%B4"
+      },
+      {
+        "name": "Длинноногий папочка",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%BE%D0%BD%D0%BE%D0%B3%D0%B8%D0%B9_%D0%BF%D0%B0%D0%BF%D0%BE%D1%87%D0%BA%D0%B0"
+      },
+      {
+        "name": "Разум улья",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A0%D0%B0%D0%B7%D1%83%D0%BC_%D1%83%D0%BB%D1%8C%D1%8F"
+      },
+      {
+        "name": "Заражение 2",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%97%D0%B0%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_2"
+      },
+      {
+        "name": "Сочащийся кокон",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A1%D0%BE%D1%87%D0%B0%D1%89%D0%B8%D0%B9%D1%81%D1%8F_%D0%BA%D0%BE%D0%BA%D0%BE%D0%BD"
+      },
+      {
+        "name": "Длинноногая сестрёнка",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%BE%D0%BD%D0%BE%D0%B3%D0%B0%D1%8F_%D1%81%D0%B5%D1%81%D1%82%D1%80%D1%91%D0%BD%D0%BA%D0%B0"
+      },
+      {
+        "name": "Разорванный кокон",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A0%D0%B0%D0%B7%D0%BE%D1%80%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BA%D0%BE%D0%BD"
+      },
+      {
+        "name": "Липкие бомбы",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9B%D0%B8%D0%BF%D0%BA%D0%B8%D0%B5_%D0%B1%D0%BE%D0%BC%D0%B1%D1%8B"
+      },
+      {
+        "name": "Паразитоид",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%B7%D0%B8%D1%82%D0%BE%D0%B8%D0%B4"
+      },
+      {
+        "name": "Родня Хранителя",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%A0%D0%BE%D0%B4%D0%BD%D1%8F_%D0%A5%D1%80%D0%B0%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8F"
+      },
+      {
+        "name": "Вторженец",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%92%D1%82%D0%BE%D1%80%D0%B6%D0%B5%D0%BD%D0%B5%D1%86"
+      }
+    ],
+    "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения#%D0%9C%D0%B0%D0%BB%D1%8B%D1%88_%D0%BF%D0%B0%D1%83%D0%BA_%28Spider_Baby%29",
+    "image_url": "https://static.wikia.nocookie.net/bindingofisaac/images/2/20/Transformation_spider.png/revision/latest/scale-to-width-down/80?cb=20180224080634&path-prefix=ru",
+    "local_image": "data/images/transformations/13.png"
+  },
+  {
+    "id": "14",
+    "section": "transformations",
+    "type_label": "Превращение",
+    "name_ru": "Взросление",
+    "name_en": "Adult",
+    "summary": "Съесть 3 пилюли Puberty.",
+    "condition": "Съесть 3 пилюли Puberty.",
+    "effect": "У персонажа вырастает растительность на лице. Даёт 1 красный полный контейнер здоровья и понижает тон голоса героя.",
+    "items": [],
+    "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения#%D0%92%D0%B7%D1%80%D0%BE%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%28Adult%29",
+    "image_url": "https://static.wikia.nocookie.net/bindingofisaac/images/2/24/Adulthood.png/revision/latest/scale-to-width-down/120?cb=20170105185216&path-prefix=ru",
+    "local_image": "data/images/transformations/14.png"
+  },
+  {
+    "id": "15",
+    "section": "transformations",
+    "type_label": "Превращение",
+    "name_ru": "Топтун",
+    "name_en": "Stompy",
+    "summary": "Съесть 3 пилюли «Она сделает тебя больше» и/или собрать предметы из списка.",
+    "condition": "Съесть 3 пилюли «Она сделает тебя больше» и/или собрать предметы из списка.",
+    "effect": "Персонаж поднимает облака пыли при ходьбе. Позволяет ломать камни при прохождении через них. При получении урона могут появиться каменные волны.",
+    "items": [
+      {
+        "name": "Лев",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9B%D0%B5%D0%B2"
+      },
+      {
+        "name": "Волшебный гриб",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%92%D0%BE%D0%BB%D1%88%D0%B5%D0%B1%D0%BD%D1%8B%D0%B9_%D0%B3%D1%80%D0%B8%D0%B1"
+      },
+      {
+        "name": "Пилюля «Одна сделает тебя больше»",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D0%B8%D0%BB%D1%8E%D0%BB%D0%B8"
+      }
+    ],
+    "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения#%D0%A2%D0%BE%D0%BF%D1%82%D1%83%D0%BD_%28Stompy%29",
+    "image_url": "https://static.wikia.nocookie.net/bindingofisaac/images/5/55/Transform_stompy.png/revision/latest?cb=20170513085633&path-prefix=ru",
+    "local_image": "data/images/transformations/15.png"
+  },
+  {
+    "id": "16",
+    "section": "transformations",
+    "type_label": "Превращение",
+    "name_ru": "Некромант",
+    "name_en": "Necromancer",
+    "summary": "Собрать 3 предмета из списка",
+    "condition": "Собрать 3 предмета из списка",
+    "effect": "В начале каждого этажа даёт 10 бесплатных использований Некрономикона, после чего он превращается в обычную (заряжаемую) версию себя до конца этажа.",
+    "items": [
+      {
+        "name": "Некрономикон",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9D%D0%B5%D0%BA%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D0%BE%D0%BD"
+      },
+      {
+        "name": "Потерянная страница",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D0%BE%D1%82%D0%B5%D1%80%D1%8F%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0"
+      },
+      {
+        "name": "Потерянная страница 2",
+        "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/%D0%9F%D0%BE%D1%82%D0%B5%D1%80%D1%8F%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0_2"
+      }
+    ],
+    "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Превращения#%D0%9D%D0%B5%D0%BA%D1%80%D0%BE%D0%BC%D0%B0%D0%BD%D1%82_%28Necromancer%29",
+    "image_url": "https://static.wikia.nocookie.net/bindingofisaac/images/d/de/Necronomicon_Powered.png/revision/latest/scale-to-width-down/96?cb=20250910044034&path-prefix=ru",
+    "local_image": "data/images/transformations/16.png"
+  }
+]
