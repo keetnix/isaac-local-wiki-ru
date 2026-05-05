@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "rooms": [
+    {
+      "name_ru": "Комната сокровищ",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Особенности комнаты", "sections": ["Особенности комнаты"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Магазин",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Особенности комнаты", "sections": ["Особенности комнаты"], "exclude_tables": true},
+        {"type": "table", "title": "Уровни магазина", "sections": ["Особенности комнаты"], "header_contains": ["Уровень", "Достижение", "Результат"]},
+        {"type": "linked_item_list", "title": "Разблокируемые артефакты", "sections": ["Разблокируемые артефакты"]},
+        {"type": "achievement_list", "title": "Связанные достижения", "sections": ["Связанные достижения"]},
+        {"type": "item_list", "title": "Артефакты, продающиеся в Магазине", "sections": ["Артефакты, продающиеся в Магазине"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Библиотека",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "item_list", "title": "Список книг, встречающихся в комнате", "sections": ["Список книг, встречающихся в комнате"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Игровая комната",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Особенности комнаты", "sections": ["Особенности комнаты"]},
+        {"type": "achievement_list", "title": "Связанные достижения", "sections": ["Связанные достижения"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Хранилище",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Комната игральной кости",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Особенности комнаты", "sections": ["Особенности комнаты"]},
+        {"type": "text", "title": "Возможные события", "sections": ["Возможные события"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Планетарий",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "item_list", "title": "Артефакты в комнате", "source": "intro", "after_text": "а именно:"},
+        {"type": "text", "title": "Разблокировка", "sections": ["Разблокировка"]},
+        {"type": "item_list", "title": "Предметы для разблокировки", "sections": ["Разблокировка"]},
+        {"type": "text", "title": "Особенности комнаты", "sections": ["Особенности комнаты"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]},
+        {"type": "achievement_list", "title": "Связанные достижения", "sections": ["Связанные достижения"]}
+      ]
+    },
+    {
+      "name_ru": "Спальня",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Особенности комнаты", "sections": ["Особенности комнаты"]},
+        {"type": "text", "title": "Особенности чистой спальни", "sections": ["Особенности чистой спальни"]},
+        {"type": "text", "title": "Особенности грязной спальни", "sections": ["Особенности грязной спальни"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]},
+        {"type": "achievement_list", "title": "Связанные достижения", "sections": ["Связанные достижения"]}
+      ]
+    },
+    {
+      "name_ru": "Комната босса",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Особенности комнаты", "sections": ["Особенности комнаты"]},
+        {"type": "item_list", "title": "Артефакты, выпадающие после победы над боссом", "sections": ["Артефакты, выпадающие после победы над боссом"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Комната мини босса",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Особенности комнаты", "sections": ["Особенности комнаты"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Комната дьявола",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Особенности комнаты", "sections": ["Особенности комнаты"]},
+        {"type": "text", "title": "Условия появления", "sections": ["Условия появления"], "exclude_tables": true},
+        {"type": "table", "title": "Бонусы к шансу комнаты", "sections": ["Условия появления"]},
+        {"type": "text", "title": "Альтернативные способы попасть в комнату", "sections": ["Альтернативные способы попасть в комнату"]},
+        {"type": "grouped_item_list", "title": "Артефакты, встречающиеся в комнате и их цена", "sections": ["Артефакты, встречающиеся в комнате и их цена"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Комната ангела",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Особенности комнаты", "sections": ["Особенности комнаты"]},
+        {"type": "text", "title": "Шанс появления Комнаты ангела", "sections": ["Шанс появления Комнаты ангела"], "exclude_tables": true},
+        {"type": "table", "title": "Бонусы к шансу комнаты", "sections": ["Шанс появления Комнаты ангела"]},
+        {"type": "text", "title": "Пример работы механики появления комнаты", "sections": ["Пример работы механики появления комнаты"]},
+        {"type": "item_list", "title": "Артефакты, встречающиеся в комнате", "sections": ["Артефакты, встречающиеся в комнате"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Секретная комната",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "tab_intro"},
+        {"type": "item_list", "title": "Артефакты, встречающиеся в комнате", "sections": ["Артефакты, встречающиеся в комнате"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Супер секретная комната",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "tab_intro"},
+        {"type": "text", "title": "Комната в Режиме алчности", "sections": ["Комната в Режиме алчности"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Ультра секретная комната",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "tab_intro"},
+        {"type": "text", "title": "Особенности комнаты", "source": "tab_intro", "after_text": "на карте."},
+        {"type": "item_list", "title": "Список артефактов комнаты", "sections": ["Список артефактов комнаты"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Комната испытаний",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Особенности комнаты", "sections": ["Особенности комнаты"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Комната испытаний боссами",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Проклятая комната",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Особенности комнаты", "sections": ["Особенности комнаты"]},
+        {"type": "item_list", "title": "Список встречающихся артефактов", "sections": ["Список встречающихся артефактов"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Комната жертвоприношений",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Особенности комнаты", "sections": ["Особенности комнаты"]},
+        {"type": "table", "title": "Награды", "sections": ["Награды"]},
+        {"type": "achievement_list", "title": "Связанные достижения", "sections": ["Связанные достижения"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Я-ОШИБКА",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Особенности комнаты", "sections": ["Особенности комнаты"]},
+        {"type": "text", "title": "Примечания и информация", "sections": ["Примечания и информация"]}
+      ]
+    },
+    {
+      "name_ru": "Ретро сокровищница",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Особенности комнаты", "sections": ["Особенности комнаты"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    },
+    {
+      "name_ru": "Чёрный рынок",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Особенности комнаты", "sections": ["Особенности комнаты"]},
+        {"type": "text", "title": "Возможное содержимое комнаты", "sections": ["Возможное содержимое комнаты"]}
+      ]
+    },
+    {
+      "name_ru": "Комната вызова",
+      "blocks": [
+        {"type": "text", "title": "Описание комнаты", "source": "intro"},
+        {"type": "text", "title": "Нахождение", "sections": ["Нахождение"]},
+        {"type": "text", "title": "Особенности", "sections": ["Особенности"]},
+        {"type": "table", "title": "Достижения", "sections": ["Достижения"]},
+        {"type": "text", "title": "Примечания", "sections": ["Примечания"]}
+      ]
+    }
+  ]
+}

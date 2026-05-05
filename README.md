@@ -1,5 +1,7 @@
 # isaac-local-wiki-ru
 
+> В проект добавлен новый Tauri + React интерфейс. Python/Tkinter-версия пока остаётся как legacy fallback, а Python-скрипты продолжают отвечать за сбор JSON-базы и картинок.
+
 Локальная русскоязычная вики по **The Binding of Isaac** с офлайн-базой предметов, брелоков, превращений и комнат.
 
 Проект сделан как desktop-приложение на Python/Tkinter. Данные хранятся локально в JSON, а иконки предметов и превращений сохранены как PNG-файлы, поэтому основные разделы доступны без интернета после клона репозитория.
@@ -20,6 +22,31 @@
 - Локальные PNG-иконки для предметов, брелоков, превращений и комнат.
 
 ## Запуск
+
+### Tauri + React MVP
+
+Новая оболочка использует существующие файлы `data/sections/*.json` и `data/images/**`.
+
+Для разработки нужны Node.js с npm и Rust/Cargo:
+
+```powershell
+npm install
+npm run tauri:dev
+```
+
+Сборка standalone-приложения:
+
+```powershell
+npm run tauri:build
+```
+
+Если нужно только проверить web-интерфейс без desktop-оболочки:
+
+```powershell
+npm run dev
+```
+
+В текущем MVP обновление базы остаётся внешним: запускайте `python scripts/build_data.py` и `python scripts/download_images.py`.
 
 ### Готовый EXE
 
@@ -58,6 +85,14 @@ python src/app.py
 ```text
 src/
   app.py                  # desktop UI на Tkinter
+
+src-web/
+  main.jsx                # новый React UI для Tauri
+  styles.css
+
+src-tauri/
+  tauri.conf.json         # desktop shell и bundled data resources
+  src/main.rs             # команды чтения локальной JSON-базы и картинок
 
 scripts/
   build_data.py           # сбор текстовой базы через Fandom API

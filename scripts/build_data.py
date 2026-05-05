@@ -15,8 +15,10 @@ from typing import Any
 ROOT_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT_DIR / "data"
 SECTIONS_DIR = DATA_DIR / "sections"
+RULES_DIR = DATA_DIR / "rules"
 CATALOG_PATH = DATA_DIR / "catalog.json"
 LEGACY_ITEMS_PATH = DATA_DIR / "items.json"
+ROOM_RULES_PATH = RULES_DIR / "rooms.json"
 BASE_URL = "https://bindingofisaac.fandom.com"
 
 
@@ -143,7 +145,6 @@ ROOM_SOURCES: list[dict[str, str]] = [
     {"name_ru": "Ретро сокровищница", "name_en": "Retro Treasure Room", "page": "Ретро сокровищница", "wiki_url": f"{BASE_URL}/ru/wiki/Ретро_сокровищница"},
     {"name_ru": "Чёрный рынок", "name_en": "Black Market", "page": "Чёрный рынок", "wiki_url": f"{BASE_URL}/ru/wiki/Чёрный_рынок"},
     {"name_ru": "Комната вызова", "name_en": "Challenge Room", "page": "Комната вызова", "wiki_url": f"{BASE_URL}/ru/wiki/Комната_вызова"},
-    {"name_ru": "Прочие двери", "name_en": "Other Doors", "page": "Прочие двери", "wiki_url": f"{BASE_URL}/ru/wiki/Прочие_двери"},
 ]
 
 
@@ -494,15 +495,42 @@ def html_to_section_text(fragment: str, stop_at_related: bool = False) -> str:
     parser.feed(fragment)
     text = parser.get_text()
     lines = []
+    skip_next = False
     for line in text.splitlines():
         line = normalize_text(line)
+        if "Контент убран" in line or "Контент, убран" in line:
+            skip_next = True
+            continue
+        if skip_next and (not line or line.startswith("-")):
+            continue
+        skip_next = False
         if stop_at_related and "Схожие по тематике" in line:
             break
         if is_empty_list_marker(line):
             continue
+        if is_service_line(line):
+            continue
         if line and line not in lines:
             lines.append(line)
     return "\n".join(lines)
+
+
+def is_service_line(line: str) -> bool:
+    value = normalize_text(line)
+    if not value:
+        return True
+    blocked_prefixes = (
+        "Image:",
+        "Файл:",
+        "Категории",
+        "Языки",
+        "DLC:",
+        "Контент добавленный",
+        "Контент, добавленный",
+        "Контент убран",
+        "Контент, убран",
+    )
+    return value.startswith(blocked_prefixes)
 
 
 def html_fragment_links(fragment: str) -> list[dict[str, str]]:
@@ -560,6 +588,304 @@ def first_matching_links(blocks: list[dict[str, Any]], title_patterns: tuple[str
                 continue
             seen.add(key)
             links.append(link)
+    return links
+
+
+def load_room_rules() -> dict[str, dict[str, Any]]:
+    try:
+        payload = json.loads(ROOM_RULES_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"rooms rules unavailable: {error}", file=sys.stderr)
+        return {}
+    return {str(rule.get("name_ru", "")): rule for rule in payload.get("rooms", []) if rule.get("name_ru")}
+
+
+def remove_tables(fragment: str) -> str:
+    return re.sub(r"<table\b.*?</table>", "", fragment, flags=re.IGNORECASE | re.DOTALL)
+
+
+def normalize_section_name(value: str) -> str:
+    return normalize_text(value).casefold().replace("ё", "е")
+
+
+def block_by_title(blocks: list[dict[str, Any]], title: str) -> dict[str, Any] | None:
+    normalized = normalize_section_name(title)
+    for block in blocks:
+        if normalize_section_name(str(block.get("title", ""))) == normalized:
+            return block
+    return None
+
+
+def collect_section_fragments(blocks: list[dict[str, Any]], titles: list[str]) -> list[str]:
+    fragments: list[str] = []
+    for title in titles:
+        block = block_by_title(blocks, title)
+        if block:
+            fragments.append(str(block.get("fragment", "")))
+        else:
+            print(f"room rule warning: section not found: {title}", file=sys.stderr)
+    return fragments
+
+
+def clean_room_text(fragment: str, exclude_tables: bool = False) -> str:
+    if exclude_tables:
+        fragment = remove_tables(fragment)
+    return clean_room_text_lines(html_to_section_text(fragment, stop_at_related=True))
+
+
+def is_layout_line(line: str) -> bool:
+    value = normalize_text(line).lstrip("- ").strip()
+    if re.fullmatch(r"\d+\.?", value):
+        return True
+    return bool(re.fullmatch(r"\d+\.\s+.+", value))
+
+
+def clean_room_text_lines(text: str) -> str:
+    lines = []
+    for line in text.splitlines():
+        if is_layout_line(line):
+            continue
+        lines.append(line)
+    return "\n".join(lines).strip()
+
+
+def table_rows_from_fragment(fragment: str, header_contains: list[str] | None = None) -> dict[str, Any] | None:
+    fragment = strip_unwanted_html(fragment)
+    required = [normalize_section_name(value) for value in (header_contains or [])]
+    text_table = table_from_text_lines(fragment, required)
+    if text_table:
+        return text_table
+    candidates: list[dict[str, Any]] = []
+    table_fragments = re.findall(r"<table\b.*?</table>", fragment, flags=re.IGNORECASE | re.DOTALL)
+    for table_fragment in table_fragments:
+        rows: list[list[str]] = []
+        for row_html in re.findall(r"<tr\b.*?</tr>", table_fragment, flags=re.IGNORECASE | re.DOTALL):
+            cells = re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row_html, flags=re.IGNORECASE | re.DOTALL)
+            values = [html_to_section_text(cell) or normalize_text(re.sub(r"<.*?>", " ", cell)) for cell in cells]
+            values = [value for value in values if value and not is_service_line(value)]
+            if values:
+                rows.append(values)
+        if len(rows) < 2:
+            continue
+        header_text = " ".join(rows[0])
+        if required and not all(value in normalize_section_name(header_text) for value in required):
+            continue
+        width = max(len(row) for row in rows)
+        normalized_rows = [row + [""] * (width - len(row)) for row in rows]
+        candidates.append({"columns": normalized_rows[0], "rows": normalized_rows[1:]})
+    if candidates:
+        return max(candidates, key=lambda table: len(table["rows"]))
+
+    lines = [line for line in html_to_section_text(fragment).splitlines() if line and not is_service_line(line)]
+    rows = []
+    for line in lines:
+        if " — " in line:
+            left, right = line.split(" — ", 1)
+            rows.append([normalize_text(left).lstrip("- "), normalize_text(right)])
+    if rows:
+        return {"columns": ["Название", "Условие"], "rows": rows}
+    return None
+
+
+def first_article_heading_start(fragment: str) -> int:
+    heading = re.search(
+        r"<h[2-4]\b[^>]*>(?:(?!</h[2-4]>).)*<span\b[^>]*class=\"mw-headline\"",
+        fragment,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    return heading.start() if heading else -1
+
+
+def table_from_text_lines(fragment: str, required: list[str]) -> dict[str, Any] | None:
+    text = html_to_section_text(fragment)
+    lines = [line for line in text.splitlines() if line and not is_service_line(line)]
+    if not required or "уровень" not in required or "достижение" not in required or "результат" not in required:
+        return None
+    for index in range(0, len(lines) - 2):
+        if lines[index : index + 3] == ["Уровень", "Достижение", "Результат"]:
+            rows: list[list[str]] = []
+            cursor = index + 3
+            while cursor < len(lines):
+                level = lines[cursor]
+                if not re.fullmatch(r"\d+", level):
+                    break
+                if cursor + 2 >= len(lines):
+                    break
+                achievement = lines[cursor + 1]
+                cursor += 2
+                if cursor < len(lines) and lines[cursor].startswith("Пожертвовать"):
+                    achievement = f"{achievement}\n{lines[cursor]}"
+                    cursor += 1
+                result_parts: list[str] = []
+                while cursor < len(lines) and not re.fullmatch(r"\d+", lines[cursor]):
+                    result_parts.append(lines[cursor])
+                    cursor += 1
+                rows.append([level, achievement, "\n".join(result_parts)])
+            if rows:
+                return {"columns": ["Уровень", "Достижение", "Результат"], "rows": rows}
+    return None
+
+
+def room_intro_fragment(page_html: str, room: dict[str, str]) -> str:
+    anchor = room.get("anchor", "")
+    if anchor:
+        fragment = room_page_fragment(page_html, anchor)
+    else:
+        fragment = page_html
+    first_heading = first_article_heading_start(fragment)
+    return fragment[:first_heading] if first_heading >= 0 else fragment
+
+
+def apply_text_slice(text: str, rule: dict[str, Any]) -> str:
+    after_text = str(rule.get("after_text", ""))
+    if after_text and after_text in text:
+        text = text.split(after_text, 1)[1].strip()
+    return text
+
+
+def local_item_lookup() -> dict[str, dict[str, str]]:
+    lookup: dict[str, dict[str, str]] = {}
+    for section in ("artifacts", "trinkets"):
+        path = SECTIONS_DIR / f"{section}.json"
+        if not path.exists():
+            continue
+        try:
+            items = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        for item in items:
+            for name in (item.get("name_ru", ""), item.get("name_en", "")):
+                name = normalize_text(str(name))
+                if name:
+                    lookup[name.casefold()] = {"name": name, "wiki_url": str(item.get("wiki_url", ""))}
+    return lookup
+
+
+def local_item_names() -> set[str]:
+    return set(local_item_lookup())
+
+
+def text_lines_from_fragment(fragment: str) -> list[str]:
+    text = clean_room_text(fragment)
+    return [line.lstrip("- ").strip() for line in text.splitlines() if line.strip()]
+
+
+def split_name_description_lines(lines: list[str]) -> list[dict[str, str]]:
+    records: list[dict[str, str]] = []
+    index = 0
+    while index < len(lines):
+        name = normalize_text(lines[index])
+        description = ""
+        if index + 1 < len(lines):
+            description = normalize_text(lines[index + 1])
+        if name:
+            records.append({"name": name, "description": description})
+        index += 2
+    return records
+
+
+def linked_item_records(fragment: str, allowed_names: set[str]) -> list[dict[str, str]]:
+    links = filtered_item_links(fragment, allowed_names)
+    if not links:
+        return []
+    lines = text_lines_from_fragment(fragment)
+    records: list[dict[str, str]] = []
+    used: set[str] = set()
+    for link in links:
+        name = normalize_text(link["name"])
+        if not name or name.casefold() in used:
+            continue
+        description = ""
+        for index, line in enumerate(lines):
+            if name.casefold() in line.casefold():
+                if index + 1 < len(lines):
+                    description = lines[index + 1]
+                break
+        used.add(name.casefold())
+        records.append({"name": name, "wiki_url": link["wiki_url"], "description": description})
+    return records
+
+
+def achievement_records(fragment: str) -> list[dict[str, str]]:
+    return split_name_description_lines(text_lines_from_fragment(fragment))
+
+
+def grouped_item_records(fragment: str, item_lookup: dict[str, dict[str, str]]) -> list[dict[str, Any]]:
+    parser = WikiTableParser()
+    parser.feed(strip_unwanted_html(fragment))
+    if not parser.tables:
+        return []
+    groups: list[dict[str, Any]] = []
+    seen_by_group: dict[str, set[str]] = {}
+    for table in parser.tables:
+        for row in table:
+            row_text = " ".join(normalize_text(str(cell.get("text", ""))) for cell in row)
+            if "Цена артефактов до Repentance" in row_text or "Контент убран" in row_text:
+                return groups
+            if len(row) < 3:
+                continue
+            left_text = normalize_text(row[1].get("text", ""))
+            right_text = normalize_text(row[2].get("text", ""))
+            if "Hearticon" in left_text or "Hearticon" in right_text:
+                continue
+            for title, cell in (("Цена: 1 сердце", row[1]), ("Цена: 2 сердца", row[2])):
+                items: list[dict[str, str]] = []
+                for raw_line in str(cell.get("text", "")).splitlines():
+                    name = normalize_text(re.sub(r"\s+0\.\d+\s*$", "", raw_line))
+                    item = item_lookup.get(name.casefold())
+                    if not item:
+                        continue
+                    seen = seen_by_group.setdefault(title, set())
+                    if name.casefold() in seen:
+                        continue
+                    seen.add(name.casefold())
+                    items.append({"name": name, "wiki_url": item.get("wiki_url", "")})
+                if not items:
+                    continue
+                group = next((candidate for candidate in groups if candidate["title"] == title), None)
+                if group:
+                    group["items"].extend(items)
+                else:
+                    groups.append({"title": title, "items": items})
+    return groups
+
+
+def normalize_room_table(table: dict[str, Any]) -> dict[str, Any]:
+    columns = [str(value) for value in table.get("columns", [])]
+    rows = table.get("rows", [])
+    if (
+        len(columns) >= 3
+        and normalize_section_name(columns[0]).startswith("действие")
+        and "бонус" in normalize_section_name(columns[1])
+        and rows
+        and len(rows[0]) >= 2
+        and normalize_text(str(rows[0][0])).casefold() == "afterbirth"
+        and normalize_text(str(rows[0][1])).casefold() == "rebirth"
+    ):
+        table["columns"] = [
+            "Действие",
+            "Бонус к текущему шансу - Afterbirth",
+            "Бонус к текущему шансу - Rebirth",
+        ]
+        table["rows"] = rows[1:]
+        table["muted_columns"] = ["Бонус к текущему шансу - Rebirth"]
+    return table
+
+
+def filtered_item_links(fragment: str, allowed_names: set[str]) -> list[dict[str, str]]:
+    links: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for link in html_fragment_links(fragment):
+        name = normalize_text(link.get("name", ""))
+        href = link.get("wiki_url", "")
+        if not name or name.casefold() in seen:
+            continue
+        if "/Файл:" in href or "/File:" in href or "/DLC:" in href:
+            continue
+        if allowed_names and name.casefold() not in allowed_names:
+            continue
+        seen.add(name.casefold())
+        links.append({"name": name, "wiki_url": href})
     return links
 
 
@@ -701,14 +1027,15 @@ def room_intro_text(page_html: str, room: dict[str, str]) -> str:
         fragment = room_page_fragment(page_html, anchor)
         text = html_to_section_text(fragment)
     else:
-        first_heading = re.search(r"<h2\b", page_html, flags=re.IGNORECASE)
-        fragment = page_html[: first_heading.start()] if first_heading else page_html
+        first_heading = first_article_heading_start(page_html)
+        fragment = page_html[:first_heading] if first_heading >= 0 else page_html
         text = html_to_section_text(fragment)
 
     lines: list[str] = []
     blocked_prefixes = (
         "Комнаты TBoI",
         "Смотрите также:",
+        "Содержание",
         "Rebirth",
         "Flash",
         "Afterbirth",
@@ -718,13 +1045,15 @@ def room_intro_text(page_html: str, room: dict[str, str]) -> str:
         line = normalize_text(line)
         if not line or line.startswith(blocked_prefixes):
             continue
+        if line.startswith("- ") or re.match(r"^-\s*\d+\s+", line):
+            continue
         if line in {room.get("name_ru", ""), room.get("name_en", "")}:
             continue
         if " — " in line or " - " in line or len(line) > 80:
             lines.append(line)
         if len(lines) >= 3:
             break
-    return "\n".join(lines)
+    return clean_room_text_lines("\n".join(lines))
 
 
 def split_room_description_from_features(description: str, features: str) -> tuple[str, str]:
@@ -747,16 +1076,30 @@ def int_attr(value: str) -> int:
 
 def room_images(page_html: str, room: dict[str, str]) -> tuple[str, str]:
     anchor = room.get("anchor", "")
-    fragment = room_page_fragment(page_html, anchor) if anchor else page_html
+    icon_fragment = page_html
+    example_fragment = room_page_fragment(page_html, anchor) if anchor else page_html
     parser = TransformationBlockParser()
-    parser.feed(strip_unwanted_html(fragment))
-    entries = parser.image_entries
+    parser.feed(icon_fragment)
+    icon_entries = parser.image_entries
+    example_parser = TransformationBlockParser()
+    example_parser.feed(example_fragment)
+    example_entries = example_parser.image_entries
+    entries = icon_entries or example_entries
     if not entries:
         return "", ""
 
     names = {room.get("name_ru", "").casefold(), room.get("name_en", "").casefold()}
     icon = ""
-    for entry in entries:
+    if room.get("name_ru") in {"Секретная комната", "Супер секретная комната", "Ультра секретная комната"}:
+        for entry in icon_entries:
+            alt = entry.get("alt", "").casefold()
+            width = int_attr(entry.get("width", "0"))
+            if "секрет" in alt and width <= 90:
+                icon = entry["src"]
+                break
+    for entry in icon_entries:
+        if icon:
+            break
         alt = entry.get("alt", "").casefold()
         width = int_attr(entry.get("width", "0"))
         if alt in names and width <= 90:
@@ -766,14 +1109,14 @@ def room_images(page_html: str, room: dict[str, str]) -> tuple[str, str]:
         icon = entries[0]["src"]
 
     example = ""
-    for entry in entries:
+    for entry in example_entries:
         width = int_attr(entry.get("width", "0"))
         height = int_attr(entry.get("height", "0"))
         if entry.get("relevant") == "1" and width >= 120 and height >= 80:
             example = entry["src"]
             break
     if not example:
-        for entry in entries:
+        for entry in example_entries:
             width = int_attr(entry.get("width", "0"))
             height = int_attr(entry.get("height", "0"))
             if width >= 120 and height >= 80:
@@ -787,52 +1130,130 @@ def room_images(page_html: str, room: dict[str, str]) -> tuple[str, str]:
 def parse_rooms(existing_images: dict[tuple[str, str], str]) -> list[dict[str, Any]]:
     print("fetch: Комнаты")
     rooms: list[dict[str, Any]] = []
+    rules_by_name = load_room_rules()
+    item_lookup = local_item_lookup()
+    allowed_item_names = set(item_lookup)
     for index, room in enumerate(ROOM_SOURCES, start=1):
+        rule = rules_by_name.get(room["name_ru"])
+        if not rule:
+            print(f"skip: room without rule {room['name_ru']}", file=sys.stderr)
+            continue
         try:
             page_html = fetch_page_html(room["page"])
         except (urllib.error.URLError, RuntimeError, TimeoutError) as error:
             print(f"skip: room {room['name_ru']}: {error}", file=sys.stderr)
             continue
-        blocks = heading_blocks(room_page_fragment(page_html, room.get("anchor", "")))
-        description = room_intro_text(page_html, room)
-        features = first_matching_text(blocks, ("Особенности", "Возможные", "Планировки", "Планировка", "Механика"))
-        if not description:
-            description = first_matching_text(blocks, ("Информация",))
-        description, features = split_room_description_from_features(description, features)
-        unlocks = first_matching_text(blocks, ("Разблокируемые артефакты", "Разблокируемые предметы"))
-        achievements = first_matching_text(blocks, ("Связанные достижения", "Достижения"))
-        notes = first_matching_text(blocks, ("Примечания",))
-        item_pool: list[dict[str, str]] = []
-        if not room.get("skip_item_pool"):
-            item_pool = first_matching_links(
-                blocks,
-                (
-                    "Артефакты, встречающиеся",
-                    "Встречающиеся артефакты",
-                    "Продаваемые артефакты",
-                    "Продающиеся",
-                    "Предметы",
-                    "Содержимое",
-                    "Пул",
-                ),
-            )[:80]
+        page_fragment = room_page_fragment(page_html, room.get("anchor", ""))
+        blocks = heading_blocks(page_fragment)
+        card_blocks: list[dict[str, Any]] = []
+        for block_rule in rule.get("blocks", []):
+            block_type = str(block_rule.get("type", "text"))
+            title = str(block_rule.get("title", ""))
+            fragments: list[str] = []
+            source = str(block_rule.get("source", ""))
+            if source in {"intro", "tab_intro"}:
+                fragments = [room_intro_fragment(page_html, room)]
+            elif "sections" in block_rule:
+                fragments = collect_section_fragments(blocks, [str(value) for value in block_rule.get("sections", [])])
+
+            if block_type == "text":
+                text_parts = []
+                if source in {"intro", "tab_intro"}:
+                    text = apply_text_slice(room_intro_text(page_html, room), block_rule)
+                    if text:
+                        text_parts.append(text)
+                else:
+                    for fragment in fragments:
+                        text = clean_room_text(fragment, bool(block_rule.get("exclude_tables")))
+                        text = apply_text_slice(text, block_rule)
+                        if text:
+                            text_parts.append(text)
+                body = "\n\n".join(text_parts).strip()
+                if body:
+                    card_blocks.append({"type": "text", "title": title, "body": body})
+            elif block_type == "item_list":
+                items: list[dict[str, str]] = []
+                seen: set[str] = set()
+                for fragment in fragments:
+                    if block_rule.get("after_text"):
+                        marker = str(block_rule["after_text"])
+                        if marker in fragment:
+                            fragment = fragment.split(marker, 1)[1]
+                    for link in filtered_item_links(fragment, allowed_item_names):
+                        key = link["name"].casefold()
+                        if key in seen:
+                            continue
+                        seen.add(key)
+                        items.append(link)
+                if items:
+                    card_blocks.append({"type": "item_list", "title": title, "items": items})
+            elif block_type == "linked_item_list":
+                items: list[dict[str, str]] = []
+                seen: set[str] = set()
+                for fragment in fragments:
+                    for record in linked_item_records(fragment, allowed_item_names):
+                        key = record["name"].casefold()
+                        if key in seen:
+                            continue
+                        seen.add(key)
+                        items.append(record)
+                if items:
+                    card_blocks.append({"type": "linked_item_list", "title": title, "items": items})
+            elif block_type == "achievement_list":
+                achievements: list[dict[str, str]] = []
+                seen: set[tuple[str, str]] = set()
+                for fragment in fragments:
+                    for record in achievement_records(fragment):
+                        key = (record["name"].casefold(), record["description"].casefold())
+                        if key in seen:
+                            continue
+                        seen.add(key)
+                        achievements.append(record)
+                if achievements:
+                    card_blocks.append({"type": "achievement_list", "title": title, "items": achievements})
+            elif block_type == "grouped_item_list":
+                groups: list[dict[str, Any]] = []
+                for fragment in fragments:
+                    groups.extend(grouped_item_records(fragment, item_lookup))
+                if groups:
+                    card_blocks.append({"type": "grouped_item_list", "title": title, "groups": groups})
+            elif block_type == "table":
+                for fragment in fragments:
+                    table = table_rows_from_fragment(fragment, [str(value) for value in block_rule.get("header_contains", [])])
+                    if table:
+                        table = normalize_room_table(table)
+                        table["type"] = "table"
+                        table["title"] = title
+                        card_blocks.append(table)
+                        break
+
+        description = ""
+        for card_block in card_blocks:
+            if card_block.get("type") == "text":
+                description = str(card_block.get("body", ""))
+                break
         image_url, example_image_url = room_images(page_html, room)
-        detail_text = "\n\n".join(value for value in (description, features, unlocks, achievements, notes) if value)
+        detail_text = "\n\n".join(
+            str(block.get("body", ""))
+            for block in card_blocks
+            if block.get("type") == "text" and block.get("body")
+        )
         record = {
             "id": str(index),
             "section": "rooms",
             "type_label": "Комната",
             "name_ru": room["name_ru"],
             "name_en": room.get("name_en", ""),
-            "summary": summary_from_description(description or features or notes),
+            "summary": summary_from_description(description or detail_text),
             "description": detail_text,
             "details": {
+                "blocks": card_blocks,
                 "room_description": description,
-                "features": features,
-                "unlocks": unlocks,
-                "achievements": achievements,
-                "item_pool": item_pool,
-                "notes": notes,
+                "features": "",
+                "unlocks": "",
+                "achievements": "",
+                "item_pool": [],
+                "notes": "",
             },
             "wiki_url": room["wiki_url"],
             "image_url": image_url,

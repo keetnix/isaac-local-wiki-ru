@@ -429,6 +429,10 @@ class IsaacWikiApp(tk.Tk):
         self.description.grid(row=4, column=0, columnspan=2, sticky="nsew")
         self.description.tag_configure("heading", font=("Segoe UI", 12, "bold"), spacing1=8, spacing3=4)
         self.description.tag_configure("item_link", foreground="#164f86", font=("Segoe UI", 11, "bold", "underline"))
+        self.description.tag_configure("table_card", background="#dde9f3", lmargin1=10, lmargin2=10, rmargin=10, spacing1=5, spacing3=5)
+        self.description.tag_configure("table_label", foreground="#53687a", font=("Segoe UI", 10, "bold"))
+        self.description.tag_configure("table_muted", foreground="#758698")
+        self.description.tag_configure("achievement_name", font=("Segoe UI", 11, "bold"))
         self.description.configure(state=tk.DISABLED)
 
         self.open_link = tk.Button(self.detail, text="Открыть на вики", command=self._open_selected_link, bg=COLORS["select"], fg="#ffffff", activebackground=COLORS["panel_2"], activeforeground="#ffffff", bd=0, padx=16, pady=10, font=("Segoe UI", 10, "bold"), cursor="hand2")
@@ -694,40 +698,125 @@ class IsaacWikiApp(tk.Tk):
         details = item.get("details", {})
         if not isinstance(details, dict):
             details = {}
-        blocks = [
-            ("Описание комнаты", str(details.get("room_description", "")).strip()),
-            ("Особенности комнаты", str(details.get("features", "")).strip()),
-        ]
-
+        blocks = details.get("blocks", [])
         rendered = False
-        for heading, body in blocks:
-            rendered = self._insert_text_block(heading, body, rendered)
+        rendered = self._insert_room_example(item, rendered)
+        if isinstance(blocks, list) and blocks:
+            for block in blocks:
+                if isinstance(block, dict):
+                    rendered = self._insert_room_block(block, rendered)
+        else:
+            fallback_blocks = [
+                ("Описание комнаты", str(details.get("room_description", "")).strip()),
+                ("Особенности комнаты", str(details.get("features", "")).strip()),
+            ]
+            for heading, body in fallback_blocks:
+                rendered = self._insert_text_block(heading, body, rendered)
 
-        example = self._load_tk_image(item.get("local_example_image", ""), max_size=320)
-        if example:
-            if rendered:
-                self.description.insert(tk.END, "\n\n")
-            self.description.insert(tk.END, "Пример комнаты\n", ("heading",))
-            self.example_image = example
-            self.description.image_create(tk.END, image=example)
-            rendered = True
-
-        rendered = self._insert_text_block("Разблокируемые артефакты", str(details.get("unlocks", "")).strip(), rendered)
-        rendered = self._insert_text_block("Связанные достижения", str(details.get("achievements", "")).strip(), rendered)
-
-        item_pool = details.get("item_pool", [])
-        if isinstance(item_pool, list) and item_pool:
-            if rendered:
-                self.description.insert(tk.END, "\n\n")
-            self.description.insert(tk.END, "Предметы комнаты\n", ("heading",))
-            self._insert_link_records(item_pool)
-            rendered = True
-
-        rendered = self._insert_text_block("Примечания", str(details.get("notes", "")).strip(), rendered)
+        if not blocks:
+            rendered = self._insert_text_block("Разблокируемые артефакты", str(details.get("unlocks", "")).strip(), rendered)
+            rendered = self._insert_text_block("Связанные достижения", str(details.get("achievements", "")).strip(), rendered)
+            item_pool = details.get("item_pool", [])
+            if isinstance(item_pool, list) and item_pool:
+                if rendered:
+                    self.description.insert(tk.END, "\n\n")
+                self.description.insert(tk.END, "Предметы комнаты\n", ("heading",))
+                self._insert_link_records(item_pool)
+                rendered = True
+            rendered = self._insert_text_block("Примечания", str(details.get("notes", "")).strip(), rendered)
 
         if not rendered:
             self.description.insert(tk.END, item.get("description", "").strip() or "Описание комнаты не найдено.")
         self.description.configure(state=tk.DISABLED)
+
+    def _insert_room_example(self, item: dict[str, str], rendered: bool) -> bool:
+        example = self._load_tk_image(item.get("local_example_image", ""), max_size=360)
+        if not example:
+            return rendered
+        if rendered:
+            self.description.insert(tk.END, "\n\n")
+        self.description.insert(tk.END, "Пример комнаты\n", ("heading",))
+        self.example_image = example
+        self.description.image_create(tk.END, image=example)
+        return True
+
+    def _insert_room_block(self, block: dict[str, object], rendered: bool) -> bool:
+        block_type = str(block.get("type", "text"))
+        title = str(block.get("title", "")).strip()
+        if block_type == "text":
+            return self._insert_text_block(title, str(block.get("body", "")).strip(), rendered)
+        if block_type == "item_list":
+            items = block.get("items", [])
+            if not isinstance(items, list) or not items:
+                return rendered
+            if rendered:
+                self.description.insert(tk.END, "\n\n")
+            self.description.insert(tk.END, f"{title}\n", ("heading",))
+            self._insert_link_records(items)
+            return True
+        if block_type == "linked_item_list":
+            items = block.get("items", [])
+            if not isinstance(items, list) or not items:
+                return rendered
+            if rendered:
+                self.description.insert(tk.END, "\n\n")
+            self.description.insert(tk.END, f"{title}\n", ("heading",))
+            self._insert_linked_item_records(items)
+            return True
+        if block_type == "achievement_list":
+            items = block.get("items", [])
+            if not isinstance(items, list) or not items:
+                return rendered
+            if rendered:
+                self.description.insert(tk.END, "\n\n")
+            self.description.insert(tk.END, f"{title}\n", ("heading",))
+            self._insert_achievement_records(items)
+            return True
+        if block_type == "grouped_item_list":
+            groups = block.get("groups", [])
+            if not isinstance(groups, list) or not groups:
+                return rendered
+            if rendered:
+                self.description.insert(tk.END, "\n\n")
+            self.description.insert(tk.END, f"{title}\n", ("heading",))
+            self._insert_grouped_item_records(groups)
+            return True
+        if block_type == "table":
+            columns = block.get("columns", [])
+            rows = block.get("rows", [])
+            muted_columns = block.get("muted_columns", [])
+            if not isinstance(columns, list) or not isinstance(rows, list) or not columns or not rows:
+                return rendered
+            if rendered:
+                self.description.insert(tk.END, "\n\n")
+            self.description.insert(tk.END, f"{title}\n", ("heading",))
+            self._insert_table(columns, rows, muted_columns if isinstance(muted_columns, list) else [])
+            return True
+        return rendered
+
+    def _insert_table(self, columns: list[object], rows: list[object], muted_columns: list[object] | None = None) -> None:
+        normalized_rows = []
+        for row in rows:
+            if isinstance(row, list):
+                normalized_rows.append([str(value) for value in row])
+        headers = [str(value) for value in columns]
+        muted = {str(value) for value in (muted_columns or [])}
+        if not headers or not normalized_rows:
+            return
+        width = max(len(headers), *(len(row) for row in normalized_rows))
+        headers += [""] * (width - len(headers))
+        normalized_rows = [row + [""] * (width - len(row)) for row in normalized_rows]
+        for row_index, row in enumerate(normalized_rows, start=1):
+            if row_index > 1:
+                self.description.insert(tk.END, "\n")
+            for column, value in zip(headers, row):
+                value = value.strip()
+                if not value:
+                    continue
+                self.description.insert(tk.END, f"{column}: ", ("table_card", "table_label"))
+                tags = ("table_card", "table_muted") if column in muted else ("table_card",)
+                self.description.insert(tk.END, value.replace("\n", " "), tags)
+                self.description.insert(tk.END, "\n", ("table_card",))
 
     def _insert_text_block(self, heading: str, body: str, rendered: bool) -> bool:
         if not body:
@@ -828,6 +917,63 @@ class IsaacWikiApp(tk.Tk):
                 self.description.insert(tk.END, str(link.get("name", "")), ("item_link", tag))
             else:
                 self.description.insert(tk.END, str(link.get("name", "")))
+
+    def _insert_linked_item_records(self, links: list[object]) -> None:
+        for index, link in enumerate(links):
+            if not isinstance(link, dict):
+                continue
+            target = self._find_item_by_name_or_url(str(link.get("name", "")), str(link.get("wiki_url", "")))
+            description = str(link.get("description", "")).strip()
+            if index:
+                self.description.insert(tk.END, "\n")
+            self.description.insert(tk.END, "- ")
+            if target:
+                image = self._load_tk_image(target.get("local_image", ""), max_size=24)
+                if image:
+                    self.related_images.append(image)
+                    self.description.image_create(tk.END, image=image, padx=2)
+                    self.description.insert(tk.END, " ")
+                tag = f"item_link_{target.get('section', '')}_{target.get('id', '')}"
+                self.description.tag_configure(tag, foreground="#164f86", font=("Segoe UI", 11, "bold", "underline"))
+                self.description.tag_bind(tag, "<Button-1>", lambda _event, item=target: self._jump_to_item(item))
+                self.description.tag_bind(tag, "<Enter>", lambda _event: self.description.configure(cursor="hand2"))
+                self.description.tag_bind(tag, "<Leave>", lambda _event: self.description.configure(cursor=""))
+                self.description.insert(tk.END, str(link.get("name", "")), ("item_link", tag))
+            else:
+                self.description.insert(tk.END, str(link.get("name", "")))
+            if description:
+                self.description.insert(tk.END, f" - {description}")
+
+    def _insert_achievement_records(self, records: list[object]) -> None:
+        for index, record in enumerate(records):
+            if not isinstance(record, dict):
+                continue
+            name = str(record.get("name", "")).strip()
+            description = str(record.get("description", "")).strip()
+            if not name:
+                continue
+            if index:
+                self.description.insert(tk.END, "\n")
+            self.description.insert(tk.END, "- ")
+            self.description.insert(tk.END, name, ("achievement_name",))
+            if description:
+                self.description.insert(tk.END, f" - {description}")
+
+    def _insert_grouped_item_records(self, groups: list[object]) -> None:
+        rendered_group = False
+        for group in groups:
+            if not isinstance(group, dict):
+                continue
+            title = str(group.get("title", "")).strip()
+            items = group.get("items", [])
+            if not isinstance(items, list) or not items:
+                continue
+            if rendered_group:
+                self.description.insert(tk.END, "\n\n")
+            if title:
+                self.description.insert(tk.END, f"{title}\n", ("table_label",))
+            self._insert_link_records(items)
+            rendered_group = True
 
     def _find_related_items_uncached(self, interactions: str, current_item: dict[str, str] | None) -> list[dict[str, str]]:
         if not interactions or not self.related_pattern:
