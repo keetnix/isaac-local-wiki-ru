@@ -1,10 +1,8 @@
 # isaac-local-wiki-ru
 
-> В проект добавлен новый Tauri + React интерфейс. Python/Tkinter-версия пока остаётся как legacy fallback, а Python-скрипты продолжают отвечать за сбор JSON-базы и картинок.
-
 Локальная русскоязычная вики по **The Binding of Isaac** с офлайн-базой предметов, брелоков, превращений и комнат.
 
-Проект сделан как desktop-приложение на Python/Tkinter. Данные хранятся локально в JSON, а иконки предметов и превращений сохранены как PNG-файлы, поэтому основные разделы доступны без интернета после клона репозитория.
+Проект сделан как desktop-приложение на **Tauri + React**. Данные хранятся локально в JSON, а иконки предметов, превращений и комнат сохранены как PNG-файлы, поэтому основные разделы доступны без интернета после клона репозитория.
 
 ## Возможности
 
@@ -23,9 +21,9 @@
 
 ## Запуск
 
-### Tauri + React MVP
+### Разработка
 
-Новая оболочка использует существующие файлы `data/sections/*.json` и `data/images/**`.
+Приложение использует файлы `data/sections/*.json` и `data/images/**`.
 
 Для разработки нужны Node.js с npm и Rust/Cargo:
 
@@ -58,34 +56,13 @@ npm run dev
 IsaacLocalWikiRU.exe
 ```
 
-Не запускайте `.exe` прямо из zip-архива. В этом случае Windows копирует во временную папку только часть файлов, и приложение падает с ошибкой `Failed to load Python DLL`.
+Не запускайте `.exe` прямо из zip-архива. В этом случае Windows может не дать приложению корректно прочитать соседнюю папку `data/`.
 
-Python для готового `.exe` не требуется. Рядом с `.exe` должны лежать папки `_internal/` и `data/`: в `_internal/` находится встроенный Python runtime, а в `data/` находятся локальная база и картинки.
-
-### Через BAT-файл
-
-На Windows:
-
-```bat
-run.bat
-```
-
-Скрипт сначала пробует системный `python`, затем `py -3`, затем bundled Python из локального Codex runtime, если он есть на машине.
-
-### Вручную
-
-```powershell
-python src/app.py
-```
-
-Требуется Python с рабочим Tkinter. Если окно не запускается из-за ошибки Tcl/Tk, установите Python с [python.org](https://www.python.org/downloads/).
+Python для готового `.exe` не требуется. Рядом с `.exe` должна лежать папка `data/`: в ней находятся локальная база и картинки.
 
 ## Структура проекта
 
 ```text
-src/
-  app.py                  # desktop UI на Tkinter
-
 src-web/
   main.jsx                # новый React UI для Tauri
   styles.css
@@ -154,33 +131,28 @@ python scripts/clean_existing_data.py
 Самый простой вариант: запустить двойным кликом файл:
 
 ```bat
-build_exe.bat
+build_tauri.bat
 ```
 
-Он сам установит build-зависимости и соберёт приложение в `dist/IsaacLocalWikiRU`.
+Он установит npm-зависимости, соберёт Tauri-приложение и подготовит чистую папку релиза.
 
 Ручной вариант через терминал:
 
 ```powershell
-python -m pip install -r requirements-build.txt
-```
-
-Собрать приложение:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/build_exe.ps1
+npm install
+npm run tauri:build
 ```
 
 Результат:
 
 ```text
 dist/
-  IsaacLocalWikiRU/
+  IsaacLocalWikiRU-Tauri/
     IsaacLocalWikiRU.exe
     data/
 ```
 
-Папку `dist/IsaacLocalWikiRU` можно архивировать и выкладывать в GitHub Releases. Не рекомендуется коммитить `dist/` в репозиторий.
+Папку `dist/IsaacLocalWikiRU-Tauri` можно архивировать и выкладывать в GitHub Releases. Не рекомендуется коммитить `dist/` в репозиторий.
 
 ## Данные и изображения
 
