@@ -23,6 +23,7 @@ SECTION_FILES = [
     SECTIONS_DIR / "artifacts.json",
     SECTIONS_DIR / "trinkets.json",
     SECTIONS_DIR / "transformations.json",
+    SECTIONS_DIR / "rooms.json",
 ]
 
 
@@ -92,6 +93,24 @@ def image_stem(item: dict[str, Any]) -> str:
     return "".join(char if char.isalnum() else "_" for char in item_id).strip("_") or "image"
 
 
+def download_item_image(item: dict[str, Any], url_field: str, local_field: str, suffix: str, force: bool) -> str:
+    url = str(item.get(url_field, "")).strip()
+    if not url:
+        return "skipped"
+    existing = str(item.get(local_field, "")).strip()
+    if not force and existing and (ROOT_DIR / existing).exists():
+        return "skipped"
+    payload, extension = download(url)
+    payload, extension = normalize_for_tk(payload, extension)
+    section = str(item.get("section", "images"))
+    target_dir = IMAGES_DIR / section
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target = target_dir / f"{image_stem(item)}{suffix}{extension}"
+    target.write_bytes(payload)
+    item[local_field] = target.relative_to(ROOT_DIR).as_posix()
+    return "downloaded"
+
+
 def download_section(path: Path, force: bool) -> tuple[int, int, int]:
     items = load_json(path)
     downloaded = 0
@@ -99,31 +118,21 @@ def download_section(path: Path, force: bool) -> tuple[int, int, int]:
     failed = 0
 
     for index, item in enumerate(items, start=1):
-        url = str(item.get("image_url", "")).strip()
         section = str(item.get("section", path.stem))
-        if not url:
-            failed += 1
-            continue
-
-        existing = str(item.get("local_image", "")).strip()
-        if not force and existing and (ROOT_DIR / existing).exists():
-            skipped += 1
-            continue
-
         try:
-            payload, extension = download(url)
-            payload, extension = normalize_for_tk(payload, extension)
-        except (urllib.error.URLError, TimeoutError) as error:
+            for url_field, local_field, suffix in (
+                ("image_url", "local_image", ""),
+                ("example_image_url", "local_example_image", "_example"),
+            ):
+                result = download_item_image(item, url_field, local_field, suffix, force)
+                if result == "downloaded":
+                    downloaded += 1
+                else:
+                    skipped += 1
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
             failed += 1
             print(f"fail: {section} #{item.get('id')} {item.get('name_ru')}: {error}", file=sys.stderr)
             continue
-
-        target_dir = IMAGES_DIR / section
-        target_dir.mkdir(parents=True, exist_ok=True)
-        target = target_dir / f"{image_stem(item)}{extension}"
-        target.write_bytes(payload)
-        item["local_image"] = target.relative_to(ROOT_DIR).as_posix()
-        downloaded += 1
 
         if index == 1 or index % 50 == 0 or index == len(items):
             print(f"{path.stem}: {index}/{len(items)} downloaded={downloaded} skipped={skipped} failed={failed}")
@@ -146,7 +155,8 @@ def main() -> int:
     total_skipped = 0
     total_failed = 0
     force = "--force" in sys.argv
-    for path in SECTION_FILES:
+    section_files = [SECTIONS_DIR / "rooms.json"] if "--rooms-only" in sys.argv else SECTION_FILES
+    for path in section_files:
         downloaded, skipped, failed = download_section(path, force)
         total_downloaded += downloaded
         total_skipped += skipped

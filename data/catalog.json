@@ -107,8 +107,10 @@
       "group": "Окружение",
       "title": "Комнаты",
       "slug": "rooms",
-      "status": "locked",
-      "sections": [],
+      "status": "active",
+      "sections": [
+        "rooms"
+      ],
       "wiki_url": "https://bindingofisaac.fandom.com/ru/wiki/Комнаты",
       "icon": "▥"
     },

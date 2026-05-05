@@ -16,6 +16,7 @@ SECTION_FILES = [
     SECTIONS_DIR / "artifacts.json",
     SECTIONS_DIR / "trinkets.json",
     SECTIONS_DIR / "transformations.json",
+    SECTIONS_DIR / "rooms.json",
 ]
 
 
@@ -37,6 +38,9 @@ def repair_section(path: Path) -> list[dict[str, Any]]:
         image_path = IMAGES_DIR / section / f"{item_id}.png"
         if image_path.exists():
             item["local_image"] = image_path.relative_to(ROOT_DIR).as_posix()
+        example_path = IMAGES_DIR / section / f"{item_id}_example.png"
+        if example_path.exists():
+            item["local_example_image"] = example_path.relative_to(ROOT_DIR).as_posix()
     write_json(path, items)
     return items
 

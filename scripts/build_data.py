@@ -72,7 +72,7 @@ CATALOG: list[dict[str, Any]] = [
     {"group": "Персонажи и враги", "title": "Боссы и Мини боссы", "slug": "bosses", "status": "locked", "sections": [], "wiki_url": f"{BASE_URL}/ru/wiki/Боссы", "icon": "☠"},
     {"group": "Персонажи и враги", "title": "Монстры", "slug": "monsters", "status": "locked", "sections": [], "wiki_url": f"{BASE_URL}/ru/wiki/Монстры", "icon": "◉"},
     {"group": "Окружение", "title": "Этажи и главы", "slug": "floors", "status": "locked", "sections": [], "wiki_url": f"{BASE_URL}/ru/wiki/Главы_и_этажи", "icon": "▤"},
-    {"group": "Окружение", "title": "Комнаты", "slug": "rooms", "status": "locked", "sections": [], "wiki_url": f"{BASE_URL}/ru/wiki/Комнаты", "icon": "▥"},
+    {"group": "Окружение", "title": "Комнаты", "slug": "rooms", "status": "active", "sections": ["rooms"], "wiki_url": f"{BASE_URL}/ru/wiki/Комнаты", "icon": "▥"},
     {"group": "Окружение", "title": "Объекты", "slug": "objects", "status": "locked", "sections": [], "wiki_url": f"{BASE_URL}/ru/wiki/Объекты_и_Лавочники", "icon": "▲"},
     {"group": "Окружение", "title": "Автоматы", "slug": "machines", "status": "locked", "sections": [], "wiki_url": f"{BASE_URL}/ru/wiki/Автоматы", "icon": "▩"},
     {"group": "Окружение", "title": "Попрошайки", "slug": "beggars", "status": "locked", "sections": [], "wiki_url": f"{BASE_URL}/ru/wiki/Попрошайки", "icon": "☻"},
@@ -119,12 +119,41 @@ SOURCES = [
 ]
 
 
+ROOM_SOURCES: list[dict[str, str]] = [
+    {"name_ru": "Комната сокровищ", "name_en": "Treasure Room", "page": "Комната сокровищ", "wiki_url": f"{BASE_URL}/ru/wiki/Комната_сокровищ", "skip_item_pool": "1"},
+    {"name_ru": "Магазин", "name_en": "Shop", "page": "Магазин", "wiki_url": f"{BASE_URL}/ru/wiki/Магазин"},
+    {"name_ru": "Библиотека", "name_en": "Library", "page": "Библиотека", "wiki_url": f"{BASE_URL}/ru/wiki/Библиотека"},
+    {"name_ru": "Игровая комната", "name_en": "Arcade", "page": "Игровая комната", "wiki_url": f"{BASE_URL}/ru/wiki/Игровая_комната"},
+    {"name_ru": "Хранилище", "name_en": "Vault", "page": "Хранилище", "wiki_url": f"{BASE_URL}/ru/wiki/Хранилище"},
+    {"name_ru": "Комната игральной кости", "name_en": "Dice Room", "page": "Комната игральной кости", "wiki_url": f"{BASE_URL}/ru/wiki/Комната_игральной_кости"},
+    {"name_ru": "Планетарий", "name_en": "Planetarium", "page": "Планетарий", "wiki_url": f"{BASE_URL}/ru/wiki/Планетарий"},
+    {"name_ru": "Спальня", "name_en": "Bedroom", "page": "Спальня", "wiki_url": f"{BASE_URL}/ru/wiki/Спальня"},
+    {"name_ru": "Комната босса", "name_en": "Boss Room", "page": "Комната босса", "wiki_url": f"{BASE_URL}/ru/wiki/Комната_босса"},
+    {"name_ru": "Комната мини босса", "name_en": "Mini-Boss Room", "page": "Комната мини босса", "wiki_url": f"{BASE_URL}/ru/wiki/Комната_мини_босса"},
+    {"name_ru": "Комната дьявола", "name_en": "Devil Room", "page": "Комната дьявола", "wiki_url": f"{BASE_URL}/ru/wiki/Комната_дьявола"},
+    {"name_ru": "Комната ангела", "name_en": "Angel Room", "page": "Комната ангела", "wiki_url": f"{BASE_URL}/ru/wiki/Комната_ангела"},
+    {"name_ru": "Секретная комната", "name_en": "Secret Room", "page": "Секретные комнаты", "anchor": "Секретная_комната", "wiki_url": f"{BASE_URL}/ru/wiki/Секретные_комнаты#Секретная_комната"},
+    {"name_ru": "Супер секретная комната", "name_en": "Super Secret Room", "page": "Секретные комнаты", "anchor": "Супер_секретная_комната", "wiki_url": f"{BASE_URL}/ru/wiki/Секретные_комнаты#Супер_секретная_комната"},
+    {"name_ru": "Ультра секретная комната", "name_en": "Ultra Secret Room", "page": "Секретные комнаты", "anchor": "Ультра_секретная_комната", "wiki_url": f"{BASE_URL}/ru/wiki/Секретные_комнаты#Ультра_секретная_комната"},
+    {"name_ru": "Комната испытаний", "name_en": "Challenge Room", "page": "Комната испытаний", "wiki_url": f"{BASE_URL}/ru/wiki/Комната_испытаний"},
+    {"name_ru": "Комната испытаний боссами", "name_en": "Boss Challenge Room", "page": "Комната испытаний боссами", "wiki_url": f"{BASE_URL}/ru/wiki/Комната_испытаний_боссами"},
+    {"name_ru": "Проклятая комната", "name_en": "Curse Room", "page": "Проклятая комната", "wiki_url": f"{BASE_URL}/ru/wiki/Проклятая_комната"},
+    {"name_ru": "Комната жертвоприношений", "name_en": "Sacrifice Room", "page": "Комната жертвоприношений", "wiki_url": f"{BASE_URL}/ru/wiki/Комната_жертвоприношений"},
+    {"name_ru": "Я-ОШИБКА", "name_en": "I AM ERROR", "page": "Я-ОШИБКА", "wiki_url": f"{BASE_URL}/ru/wiki/Я-ОШИБКА"},
+    {"name_ru": "Ретро сокровищница", "name_en": "Retro Treasure Room", "page": "Ретро сокровищница", "wiki_url": f"{BASE_URL}/ru/wiki/Ретро_сокровищница"},
+    {"name_ru": "Чёрный рынок", "name_en": "Black Market", "page": "Чёрный рынок", "wiki_url": f"{BASE_URL}/ru/wiki/Чёрный_рынок"},
+    {"name_ru": "Комната вызова", "name_en": "Challenge Room", "page": "Комната вызова", "wiki_url": f"{BASE_URL}/ru/wiki/Комната_вызова"},
+    {"name_ru": "Прочие двери", "name_en": "Other Doors", "page": "Прочие двери", "wiki_url": f"{BASE_URL}/ru/wiki/Прочие_двери"},
+]
+
+
 class TransformationBlockParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
         self.links: list[dict[str, str]] = []
         self.images: list[str] = []
+        self.image_entries: list[dict[str, str]] = []
         self._current_link: dict[str, str] | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -138,7 +167,17 @@ class TransformationBlockParser(HTMLParser):
         elif tag == "img":
             src = attrs_dict.get("data-src") or attrs_dict.get("src") or ""
             if src.startswith("http"):
-                self.images.append(html.unescape(src))
+                src = html.unescape(src)
+                self.images.append(src)
+                self.image_entries.append(
+                    {
+                        "src": src,
+                        "alt": html.unescape(attrs_dict.get("alt") or ""),
+                        "width": attrs_dict.get("width") or "0",
+                        "height": attrs_dict.get("height") or "0",
+                        "relevant": attrs_dict.get("data-relevant") or "",
+                    }
+                )
 
     def handle_endtag(self, tag: str) -> None:
         if tag in {"p", "div", "li", "tr", "table"}:
@@ -415,6 +454,39 @@ def section_fragment(page_html: str, section_id: str) -> str:
     return strip_unwanted_html(page_html[heading.end() : end])
 
 
+def heading_blocks(page_html: str) -> list[dict[str, Any]]:
+    headings = list(
+        re.finditer(
+            r"<h([2-4])\b[^>]*>.*?<span\b[^>]*class=\"mw-headline\"[^>]*id=\"([^\"]+)\"[^>]*>(.*?)</h\1>",
+            page_html,
+            flags=re.IGNORECASE | re.DOTALL,
+        )
+    )
+    blocks: list[dict[str, Any]] = []
+    for index, heading in enumerate(headings):
+        level = int(heading.group(1))
+        section_id = html.unescape(heading.group(2))
+        title_parser = TransformationBlockParser()
+        title_parser.feed(heading.group(3))
+        title = normalize_text(title_parser.get_text().replace("[", "").replace("]", ""))
+        end = len(page_html)
+        for next_heading in headings[index + 1 :]:
+            if int(next_heading.group(1)) <= level:
+                end = next_heading.start()
+                break
+        blocks.append(
+            {
+                "level": level,
+                "id": section_id,
+                "title": title,
+                "fragment": strip_unwanted_html(page_html[heading.end() : end]),
+                "start": heading.start(),
+                "end": end,
+            }
+        )
+    return blocks
+
+
 def html_to_section_text(fragment: str, stop_at_related: bool = False) -> str:
     if not fragment:
         return ""
@@ -431,6 +503,64 @@ def html_to_section_text(fragment: str, stop_at_related: bool = False) -> str:
         if line and line not in lines:
             lines.append(line)
     return "\n".join(lines)
+
+
+def html_fragment_links(fragment: str) -> list[dict[str, str]]:
+    parser = TransformationBlockParser()
+    parser.feed(strip_unwanted_html(fragment))
+    links: list[dict[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    blocked = {
+        "",
+        "Rebirth",
+        "Afterbirth",
+        "Afterbirth †",
+        "Repentance",
+        "DLC: Repentance",
+        "DLC: Afterbirth",
+        "DLC: Afterbirth +",
+        "The Binding of Isaac",
+        "Комнаты",
+        "Редкие комнаты",
+    }
+    for link in parser.links:
+        href = link.get("href", "")
+        name = normalize_text(link.get("text", ""))
+        if not href.startswith("/ru/wiki/") or name in blocked or name.startswith("DLC:"):
+            continue
+        key = (name.casefold(), href)
+        if key in seen:
+            continue
+        seen.add(key)
+        links.append({"name": name, "wiki_url": wiki_url_from_href(href)})
+    return links
+
+
+def first_matching_text(blocks: list[dict[str, Any]], title_patterns: tuple[str, ...]) -> str:
+    collected: list[str] = []
+    for block in blocks:
+        title = str(block.get("title", "")).casefold()
+        if any(pattern.casefold() in title for pattern in title_patterns):
+            text = html_to_section_text(str(block.get("fragment", "")), stop_at_related=True)
+            if text and text not in collected:
+                collected.append(text)
+    return "\n\n".join(collected)
+
+
+def first_matching_links(blocks: list[dict[str, Any]], title_patterns: tuple[str, ...]) -> list[dict[str, str]]:
+    links: list[dict[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    for block in blocks:
+        title = str(block.get("title", "")).casefold()
+        if not any(pattern.casefold() in title for pattern in title_patterns):
+            continue
+        for link in html_fragment_links(str(block.get("fragment", ""))):
+            key = (link["name"].casefold(), link["wiki_url"])
+            if key in seen:
+                continue
+            seen.add(key)
+            links.append(link)
+    return links
 
 
 def is_empty_list_marker(line: str) -> bool:
@@ -545,6 +675,175 @@ def parse_transformations(existing_images: dict[tuple[str, str], str]) -> list[d
             items.append(record)
     print(f"ok: {len(items)} превращения")
     return items
+
+
+def room_page_fragment(page_html: str, anchor: str) -> str:
+    if not anchor:
+        return page_html
+    tab_hashes = [html.unescape(match.group(1)) for match in re.finditer(r"data-hash=\"([^\"]+)\"", page_html)]
+    tab_contents = list(re.finditer(r"<div class=\"wds-tab__content[^\"]*\"", page_html))
+    if anchor in tab_hashes and tab_contents:
+        tab_index = tab_hashes.index(anchor)
+        if tab_index < len(tab_contents):
+            start = tab_contents[tab_index].start()
+            end = tab_contents[tab_index + 1].start() if tab_index + 1 < len(tab_contents) else len(page_html)
+            return page_html[start:end]
+    blocks = heading_blocks(page_html)
+    for block in blocks:
+        if str(block.get("id", "")) == anchor:
+            return str(block.get("fragment", ""))
+    return page_html
+
+
+def room_intro_text(page_html: str, room: dict[str, str]) -> str:
+    anchor = room.get("anchor", "")
+    if anchor:
+        fragment = room_page_fragment(page_html, anchor)
+        text = html_to_section_text(fragment)
+    else:
+        first_heading = re.search(r"<h2\b", page_html, flags=re.IGNORECASE)
+        fragment = page_html[: first_heading.start()] if first_heading else page_html
+        text = html_to_section_text(fragment)
+
+    lines: list[str] = []
+    blocked_prefixes = (
+        "Комнаты TBoI",
+        "Смотрите также:",
+        "Rebirth",
+        "Flash",
+        "Afterbirth",
+        "Repentance",
+    )
+    for line in text.splitlines():
+        line = normalize_text(line)
+        if not line or line.startswith(blocked_prefixes):
+            continue
+        if line in {room.get("name_ru", ""), room.get("name_en", "")}:
+            continue
+        if " — " in line or " - " in line or len(line) > 80:
+            lines.append(line)
+        if len(lines) >= 3:
+            break
+    return "\n".join(lines)
+
+
+def split_room_description_from_features(description: str, features: str) -> tuple[str, str]:
+    if description or not features:
+        return description, features
+    lines = [line for line in features.splitlines() if normalize_text(line)]
+    if not lines:
+        return description, features
+    description = normalize_text(lines[0].lstrip("- "))
+    rest = "\n".join(lines[1:]).strip()
+    return description, rest
+
+
+def int_attr(value: str) -> int:
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return 0
+
+
+def room_images(page_html: str, room: dict[str, str]) -> tuple[str, str]:
+    anchor = room.get("anchor", "")
+    fragment = room_page_fragment(page_html, anchor) if anchor else page_html
+    parser = TransformationBlockParser()
+    parser.feed(strip_unwanted_html(fragment))
+    entries = parser.image_entries
+    if not entries:
+        return "", ""
+
+    names = {room.get("name_ru", "").casefold(), room.get("name_en", "").casefold()}
+    icon = ""
+    for entry in entries:
+        alt = entry.get("alt", "").casefold()
+        width = int_attr(entry.get("width", "0"))
+        if alt in names and width <= 90:
+            icon = entry["src"]
+            break
+    if not icon:
+        icon = entries[0]["src"]
+
+    example = ""
+    for entry in entries:
+        width = int_attr(entry.get("width", "0"))
+        height = int_attr(entry.get("height", "0"))
+        if entry.get("relevant") == "1" and width >= 120 and height >= 80:
+            example = entry["src"]
+            break
+    if not example:
+        for entry in entries:
+            width = int_attr(entry.get("width", "0"))
+            height = int_attr(entry.get("height", "0"))
+            if width >= 120 and height >= 80:
+                example = entry["src"]
+                break
+    if not example:
+        example = icon
+    return icon, example
+
+
+def parse_rooms(existing_images: dict[tuple[str, str], str]) -> list[dict[str, Any]]:
+    print("fetch: Комнаты")
+    rooms: list[dict[str, Any]] = []
+    for index, room in enumerate(ROOM_SOURCES, start=1):
+        try:
+            page_html = fetch_page_html(room["page"])
+        except (urllib.error.URLError, RuntimeError, TimeoutError) as error:
+            print(f"skip: room {room['name_ru']}: {error}", file=sys.stderr)
+            continue
+        blocks = heading_blocks(room_page_fragment(page_html, room.get("anchor", "")))
+        description = room_intro_text(page_html, room)
+        features = first_matching_text(blocks, ("Особенности", "Возможные", "Планировки", "Планировка", "Механика"))
+        if not description:
+            description = first_matching_text(blocks, ("Информация",))
+        description, features = split_room_description_from_features(description, features)
+        unlocks = first_matching_text(blocks, ("Разблокируемые артефакты", "Разблокируемые предметы"))
+        achievements = first_matching_text(blocks, ("Связанные достижения", "Достижения"))
+        notes = first_matching_text(blocks, ("Примечания",))
+        item_pool: list[dict[str, str]] = []
+        if not room.get("skip_item_pool"):
+            item_pool = first_matching_links(
+                blocks,
+                (
+                    "Артефакты, встречающиеся",
+                    "Встречающиеся артефакты",
+                    "Продаваемые артефакты",
+                    "Продающиеся",
+                    "Предметы",
+                    "Содержимое",
+                    "Пул",
+                ),
+            )[:80]
+        image_url, example_image_url = room_images(page_html, room)
+        detail_text = "\n\n".join(value for value in (description, features, unlocks, achievements, notes) if value)
+        record = {
+            "id": str(index),
+            "section": "rooms",
+            "type_label": "Комната",
+            "name_ru": room["name_ru"],
+            "name_en": room.get("name_en", ""),
+            "summary": summary_from_description(description or features or notes),
+            "description": detail_text,
+            "details": {
+                "room_description": description,
+                "features": features,
+                "unlocks": unlocks,
+                "achievements": achievements,
+                "item_pool": item_pool,
+                "notes": notes,
+            },
+            "wiki_url": room["wiki_url"],
+            "image_url": image_url,
+            "example_image_url": example_image_url,
+            "local_image": existing_images.get(("rooms", str(index)), ""),
+            "local_example_image": "",
+        }
+        rooms.append(record)
+        print(f"room: {index}/{len(ROOM_SOURCES)} {room['name_ru']}")
+    print(f"ok: {len(rooms)} комнаты")
+    return rooms
 
 
 def base_record(source: dict[str, str], item_id: str, name_ru: str, name_en: str, description: str) -> dict[str, str]:
@@ -668,6 +967,9 @@ def load_existing_images() -> dict[tuple[str, str], str]:
             local_image = str(item.get("local_image", "")).strip()
             if local_image:
                 images[(str(item.get("section", "")), str(item.get("id", "")))] = local_image
+            local_example = str(item.get("local_example_image", "")).strip()
+            if local_example:
+                images[(f"{item.get('section', '')}:example", str(item.get("id", "")))] = local_example
     return images
 
 
@@ -675,15 +977,26 @@ def main() -> int:
     existing_images = load_existing_images()
     try:
         all_items: list[dict[str, str]] = []
-        for source in SOURCES:
-            items = parse_source(source)
-            for item in items:
-                item["local_image"] = existing_images.get((item["section"], item["id"]), item.get("local_image", ""))
-            all_items.extend(items)
-            write_json(SECTIONS_DIR / f"{source['section']}.json", items)
-        transformations = parse_transformations(existing_images)
-        all_items.extend(transformations)
-        write_json(SECTIONS_DIR / "transformations.json", transformations)
+        if "--rooms-only" in sys.argv:
+            for section_path in (SECTIONS_DIR / "artifacts.json", SECTIONS_DIR / "trinkets.json", SECTIONS_DIR / "transformations.json"):
+                if section_path.exists():
+                    all_items.extend(json.loads(section_path.read_text(encoding="utf-8")))
+        else:
+            for source in SOURCES:
+                items = parse_source(source)
+                for item in items:
+                    item["local_image"] = existing_images.get((item["section"], item["id"]), item.get("local_image", ""))
+                all_items.extend(items)
+                write_json(SECTIONS_DIR / f"{source['section']}.json", items)
+            transformations = parse_transformations(existing_images)
+            all_items.extend(transformations)
+            write_json(SECTIONS_DIR / "transformations.json", transformations)
+        rooms = parse_rooms(existing_images)
+        for room in rooms:
+            room["local_image"] = existing_images.get((room["section"], room["id"]), room.get("local_image", ""))
+            room["local_example_image"] = existing_images.get((f"{room['section']}:example", room["id"]), room.get("local_example_image", ""))
+        all_items.extend(rooms)
+        write_json(SECTIONS_DIR / "rooms.json", rooms)
     except (urllib.error.URLError, RuntimeError) as error:
         print(f"network error: {error}", file=sys.stderr)
         return 1

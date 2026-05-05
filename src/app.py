@@ -73,6 +73,7 @@ class IsaacWikiApp(tk.Tk):
         self.selected_item: dict[str, str] | None = None
         self.selected_key: tuple[str, str] = ("", "")
         self.current_image: tk.PhotoImage | None = None
+        self.example_image: tk.PhotoImage | None = None
         self.related_images: list[tk.PhotoImage] = []
         self.list_images: list[tk.PhotoImage] = []
         self.item_name_index: list[tuple[str, dict[str, str]]] = []
@@ -379,7 +380,7 @@ class IsaacWikiApp(tk.Tk):
         filters.grid(row=0, column=1, sticky="e")
         self._filter_button(filters, "Все", "all")
         for section in sections:
-            label = "Артефакты" if section == "artifacts" else "Брелоки" if section == "trinkets" else section
+            label = "Артефакты" if section == "artifacts" else "Брелоки" if section == "trinkets" else "Комнаты" if section == "rooms" else section
             self._filter_button(filters, label, section)
 
         content = tk.Frame(shell, bg=COLORS["bg"])
@@ -635,6 +636,9 @@ class IsaacWikiApp(tk.Tk):
         item_key = self._item_key(item)
         if item_key == self.selected_key:
             return
+        if item.get("section") == "rooms":
+            self._show_room(item, item_key)
+            return
         self.selected_key = item_key
         self.selected_item = item
         self._draw_placeholder(item)
@@ -673,6 +677,66 @@ class IsaacWikiApp(tk.Tk):
         if not rendered:
             self.description.insert(tk.END, item.get("description", "").strip() or "Описание не найдено.")
         self.description.configure(state=tk.DISABLED)
+
+    def _show_room(self, item: dict[str, str], item_key: tuple[str, str]) -> None:
+        self.selected_key = item_key
+        self.selected_item = item
+        self._draw_placeholder(item)
+        self.type_label.configure(text=f"#{item.get('id', '')}")
+        self.title_label.configure(text=item.get("name_ru", ""))
+        self.name_en_label.configure(text=item.get("name_en", ""))
+        self._clear_meta()
+        self.description.configure(state=tk.NORMAL)
+        self.description.delete("1.0", tk.END)
+        self.related_images = []
+        self.example_image = None
+
+        details = item.get("details", {})
+        if not isinstance(details, dict):
+            details = {}
+        blocks = [
+            ("Описание комнаты", str(details.get("room_description", "")).strip()),
+            ("Особенности комнаты", str(details.get("features", "")).strip()),
+        ]
+
+        rendered = False
+        for heading, body in blocks:
+            rendered = self._insert_text_block(heading, body, rendered)
+
+        example = self._load_tk_image(item.get("local_example_image", ""), max_size=320)
+        if example:
+            if rendered:
+                self.description.insert(tk.END, "\n\n")
+            self.description.insert(tk.END, "Пример комнаты\n", ("heading",))
+            self.example_image = example
+            self.description.image_create(tk.END, image=example)
+            rendered = True
+
+        rendered = self._insert_text_block("Разблокируемые артефакты", str(details.get("unlocks", "")).strip(), rendered)
+        rendered = self._insert_text_block("Связанные достижения", str(details.get("achievements", "")).strip(), rendered)
+
+        item_pool = details.get("item_pool", [])
+        if isinstance(item_pool, list) and item_pool:
+            if rendered:
+                self.description.insert(tk.END, "\n\n")
+            self.description.insert(tk.END, "Предметы комнаты\n", ("heading",))
+            self._insert_link_records(item_pool)
+            rendered = True
+
+        rendered = self._insert_text_block("Примечания", str(details.get("notes", "")).strip(), rendered)
+
+        if not rendered:
+            self.description.insert(tk.END, item.get("description", "").strip() or "Описание комнаты не найдено.")
+        self.description.configure(state=tk.DISABLED)
+
+    def _insert_text_block(self, heading: str, body: str, rendered: bool) -> bool:
+        if not body:
+            return rendered
+        if rendered:
+            self.description.insert(tk.END, "\n\n")
+        self.description.insert(tk.END, f"{heading}\n", ("heading",))
+        self.description.insert(tk.END, body)
+        return True
 
     def _show_empty(self, message: str) -> None:
         self.selected_item = None
@@ -740,7 +804,10 @@ class IsaacWikiApp(tk.Tk):
         if not isinstance(items, list) or not items:
             self.description.insert(tk.END, "Предметы не найдены.")
             return
-        for index, link in enumerate(items):
+        self._insert_link_records(items)
+
+    def _insert_link_records(self, links: list[object]) -> None:
+        for index, link in enumerate(links):
             if not isinstance(link, dict):
                 continue
             target = self._find_item_by_name_or_url(str(link.get("name", "")), str(link.get("wiki_url", "")))
@@ -833,7 +900,7 @@ class IsaacWikiApp(tk.Tk):
             image = tk.PhotoImage(file=str(image_path))
         except tk.TclError:
             return None
-        factor = max(1, max(image.width(), image.height()) // max_size)
+        factor = max(1, (max(image.width(), image.height()) + max_size - 1) // max_size)
         cached = image.subsample(factor, factor) if factor > 1 else image
         self.photo_cache[cache_key] = cached
         return cached
